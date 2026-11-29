@@ -208,3 +208,10 @@ none of this):
 
 `sheet.csv` is shuffled, carries no stratum, age or scores, and has `double_code` set on 51
 rows. `key.csv` holds the strata and scores. Coding instructions are in `CODING.md`.
+
+## Pilot 2: full BabAR run (in progress)
+
+Plan and pre-stated checks: [PILOT2.md](PILOT2.md). `10_full_select.py` lists all 12,374
+recordings (23 children, with mp3 and age); `11_babar_full.py` and `run_full.sh` run VTC 2.0
+and BabAR over them and save BabAR's frame scores. Launched 2026-11-29 on five GPUs of
+ccn2-14. No results yet.
