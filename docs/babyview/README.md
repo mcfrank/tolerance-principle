@@ -209,6 +209,28 @@ none of this):
 `sheet.csv` is shuffled, carries no stratum, age or scores, and has `double_code` set on 51
 rows. `key.csv` holds the strata and scores. Coding instructions are in `CODING.md`.
 
+### Listening batch 2: unticked verbs (`18_listening_unticked.py`, 2026-11-29)
+
+*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+It was added after the pilot 2 results below, to test directly whether child-labelled tokens
+of verbs the parent has not ticked are real productions. There are 100 clips in
+`listening/batch2/` on ccn2 (private; not on Drive yet), with the same sheet columns as the
+first batch.
+
+- **Frame:** tokens labelled KCHI, of CDI checklist verbs, in recordings from 2 months before
+  to 3 months after a CDI given at 22+ months. That is 7,243 tokens of unticked verbs and
+  23,600 of ticked verbs, from 14 children; 752 tokens longer than 3 s were left out.
+- **Sample:** 60 unticked (14 children, 29 verbs, median age 25.8 months) and 40 ticked
+  (10 children, 17 verbs, median age 28.5 months), with at most 2 tokens per child and verb
+  and a cap per child. 27 clips are marked for double coding.
+- **No acoustic filter** was applied, because the question is about the raw child-labelled
+  counts. The VTC rerun has the key child at the token midpoint for 90% of the unticked
+  sample and 93% of the ticked sample.
+- **Precision:** with 60 clips, a share near one half has a 95% interval of about ±13 points.
+
+`key.csv` holds stratum, verb, CDI status and window counts, and stays out of coders' view.
+
 ## Pilot 2: full BabAR run (2026-11-29)
 
 *This section drafted with Claude Fable 5.2; not yet reviewed by a human.*
