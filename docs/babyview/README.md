@@ -209,9 +209,104 @@ none of this):
 `sheet.csv` is shuffled, carries no stratum, age or scores, and has `double_code` set on 51
 rows. `key.csv` holds the strata and scores. Coding instructions are in `CODING.md`.
 
-## Pilot 2: full BabAR run (in progress)
+## Pilot 2: full BabAR run (2026-11-29)
+
+*This section drafted with Claude Fable 5.2; not yet reviewed by a human.*
 
 Plan and pre-stated checks: [PILOT2.md](PILOT2.md). `10_full_select.py` lists all 12,374
-recordings (23 children, with mp3 and age); `11_babar_full.py` and `run_full.sh` run VTC 2.0
-and BabAR over them and save BabAR's frame scores. Launched 2026-11-29 on five GPUs of
-ccn2-14. No results yet.
+recordings (23 children, with mp3 and age, about 2,200 hours); `11_babar_full.py` and
+`run_full.sh` run VTC 2.0 and BabAR over them and save BabAR's frame scores.
+
+**Run:** five A40s on ccn2-14, 3 h 8 min, no failures. All 12,374 recordings have segment
+tables; 2 have no scoreable segments. Outputs in `/data2/mcfrank/tp_babyview/p2`: 22 GB of
+frame scores, 5.9 GB of VTC frame probabilities.
+
+### Aim 1: are false child-labelled tokens stable with age? (`12_leakage.py`, `13_leakage_checks.py`)
+
+**Bottom line.** No, not in total. Child-labelled verb tokens per adult verb token rise about
+1.7 times between under 12 months and 14–18 months in the same children, at ages when
+parents report almost no verbs. The acoustically detectable part of the leakage is stable,
+but it is only about a seventh of the false tokens. A correction that scales with the
+adults' token count is therefore not enough. Child-labelled counts do carry signal about
+which verbs a child produces, but only for verbs the adults say often.
+
+**Quantities** (per child and age window): K = tokens labelled KCHI; Kf = K after the acoustic
+filter (VTC rerun has KCHI and no adult at the token midpoint, and BabAR returned phonemes);
+A = tokens labelled FEM or MAL. Intervals are child-level bootstrap 95%.
+
+**Estimator 1 and the overall rate: verb K/A by age.** Under 12 months every token is false.
+
+| age (months) | children | K/A | Kf/A |
+|---|---|---|---|
+| <10 | 13 | 0.073 [0.046, 0.113] | 0.030 [0.017, 0.051] |
+| 10–12 | 16 | 0.090 [0.062, 0.126] | 0.039 [0.023, 0.061] |
+| 12–14 | 22 | 0.110 [0.076, 0.146] | 0.048 [0.030, 0.071] |
+| 14–18 | 22 | 0.128 [0.099, 0.153] | 0.060 [0.044, 0.075] |
+| 18–22 | 22 | 0.134 [0.105, 0.170] | 0.067 [0.050, 0.086] |
+| 22–26 | 15 | 0.206 [0.156, 0.262] | 0.128 [0.096, 0.162] |
+| 26–30 | 14 | 0.286 [0.214, 0.361] | 0.217 [0.149, 0.279] |
+| 30+ | 12 | 0.294 [0.228, 0.425] | 0.234 [0.173, 0.353] |
+
+**Within-child change from under 12 months** (children with at least 1,000 adult verb tokens
+in both windows; ratio of rates, later over earlier):
+
+| measure | 12–14 months (14 children) | 14–18 months (15 children) |
+|---|---|---|
+| verbs, K/A | 1.48 [1.02, 2.07] | 1.69 [1.25, 2.23] |
+| verbs, Kf/A | 1.54 [0.96, 2.40] | 1.88 [1.31, 2.86] |
+| KCHI tokens the rerun calls adult, per adult token | 1.12 [0.90, 1.45] | 1.10 [0.87, 1.45] |
+
+Children keep their rank: the under-12-month rate correlates 0.81 (Spearman) with the
+14–18-month rate, so the rate is a stable property of the child or household even though
+its level drifts.
+
+**Estimator 2: CDI verbs by parent report** (108 of 124 administrations have at least 10,000
+adult tokens in the window from 2 months before to 3 months after the CDI age):
+
+| CDI age | share of verbs reported | K/A, not reported | K/A, reported | not reported, relative to the child's own under-12-month rate |
+|---|---|---|---|---|
+| <14 | 0.002 | 0.090 [0.064, 0.119] | – | 1.21 [0.94, 1.43] |
+| 14–18 | 0.02 | 0.132 [0.094, 0.155] | 0.111 [0.084, 0.150] | 1.48 [0.86, 2.08] |
+| 18–22 | 0.10 | 0.119 [0.090, 0.151] | 0.185 [0.150, 0.223] | 1.15 [0.82, 2.19] |
+| 22–26 | 0.41 | 0.181 [0.127, 0.259] | 0.295 [0.242, 0.342] | 3.3 [2.5, 5.0] |
+| 26+ | 0.68 | 0.161 [0.112, 0.280] | 0.321 [0.254, 0.422] | 4.0 [2.4, 9.2] |
+
+The last column uses 15 children with an under-12-month rate (5–6 of them at 22+). The rise
+at 22+ months could be false tokens growing with the child's own speech, or real verbs the
+parent did not tick. The two can't be separated here.
+
+**Estimator 3: acoustic leakage.** KCHI tokens where the rerun puts an adult and no KCHI at
+the midpoint are 0.010–0.016 per adult token at every age (flat). A mixture estimate from how
+often BabAR returns nothing gives 0.019–0.027 up to 22 months and falls to about zero by 30
+months. Either way, acoustically detectable leakage is a small part of the 0.07–0.13 total
+under 18 months. The rest is invented words on child vocalisations, or adult speech both
+classifiers attribute to the child.
+
+**Go / no-go.** At 18+ months, verbs the parent reports get about twice the child-labelled
+tokens per adult token as verbs the parent does not, in every frequency bin (for example
+0.30 against 0.14 for verbs with 10–49 adult tokens). So the pre-stated check passes in
+aggregate. For single verbs the signal depends on frequency. Probability that the reported
+verb has the higher child-labelled count, for pairs in the same administration and the same
+log2 bin of adult count:
+
+| adult tokens of the verb in the window | pairs | probability (0.5 = chance) |
+|---|---|---|
+| 1–9 | 2,849 | 0.50 [0.46, 0.55] |
+| 10–49 | 2,247 | 0.56 [0.51, 0.62] |
+| 50–199 | 697 | 0.66 [0.58, 0.73] |
+| 200+ | 86 | 0.88 [0.73, 0.95] |
+
+- The acoustic filter does not improve this (0.87 at 200+, 0.67 at 50–199).
+- Without matching, the child-labelled count predicts parent report (0.62) no better than
+  the adults' count alone (0.63).
+- The median CDI verb has only 10–14 adult tokens in a five-month window, so most verbs are
+  in the bins where the count carries little.
+
+**What this means for the correction.** Subtracting a fixed rate times the adults' count
+under-corrects after 12 months. False tokens appear to grow with how much the child
+vocalises, so the next thing to try is a rate per second of child vocalisation, and
+restricting verb matching to verbs with enough adult tokens.
+
+### Aim 2
+
+Not yet run.
