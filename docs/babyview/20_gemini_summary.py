@@ -94,6 +94,7 @@ def main():
             se = np.sqrt(g.child_word.var() / len(g) + h.child_word.var() / len(h))
             print(f"   unticked minus ticked, child-word share: {diff:.2f} [{diff - 1.96 * se:.2f}, {diff + 1.96 * se:.2f}]")
 
+    clips = {}
     for m in a.models:
         f = L / f"gemini_{m}_clip.csv"
         if not f.exists():
@@ -111,6 +112,15 @@ def main():
                              word_in_adult_only=round((g.word_in_adult & ~g.word_in_child).mean(), 2),
                              word_nowhere=round((~g.word_anywhere).mean(), 2)))
         print(pd.DataFrame(rows).to_string(index=False))
+        clips[m] = c
+    cn = list(clips)
+    for i in range(len(cn)):
+        for j in range(i + 1, len(cn)):
+            x = clips[cn[i]].merge(clips[cn[j]], on=["clip_id", "batch"], suffixes=("_a", "_b"))
+            print(f"\n===== whole-clip agreement: {cn[i]} vs {cn[j]} ({len(x)} clips) =====")
+            for col in ["word_in_child", "word_anywhere", "child_speaks"]:
+                print(f"   {col}: agree {(x[col + '_a'] == x[col + '_b']).mean():.2f}, "
+                      f"kappa {kappa(x[col + '_a'], x[col + '_b']):.2f}")
 
     names = list(coded)
     for i in range(len(names)):

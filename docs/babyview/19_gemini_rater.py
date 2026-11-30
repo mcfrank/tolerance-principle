@@ -24,6 +24,7 @@ Usage:
 
 import argparse
 import json
+import os
 import random
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -78,7 +79,8 @@ QC = (
     "Transcribe everything said in this clip, in order, as a list of utterances. For each give the speaker: "
     "TARGET_CHILD (the child wearing the camera), OTHER_CHILD, ADULT_F, ADULT_M, MEDIA (TV, phone, toy, music) "
     "or UNCLEAR. Write child speech as it sounds if it is not a clear word (for example \"ba ba\"), and leave "
-    "out cries, laughs and noise. Return an empty list if nobody speaks."
+    "out cries, laughs and noise. Keep each utterance to at most 20 words; write repeated babble once, not "
+    "over and over. Return an empty list if nobody speaks."
 )
 
 
@@ -117,7 +119,7 @@ class A2(BaseModel):
 
 def ask(client, model, audio, prompt, schema):
     cfg = types.GenerateContentConfig(system_instruction=SYSTEM, response_mime_type="application/json",
-                                      response_schema=schema, temperature=0.0, max_output_tokens=4000)
+                                      response_schema=schema, temperature=0.0, max_output_tokens=8000)
     contents = [types.Part.from_bytes(data=audio, mime_type="audio/wav"), prompt]
     for attempt in range(6):
         try:
@@ -152,6 +154,9 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--protocol", choices=["window", "clip"], default="window")
+    ap.add_argument("--location", default=os.environ.get("GOOGLE_CLOUD_LOCATION"),
+                    help="Vertex location; 'global' is needed for some newer models and gives no "
+                         "guarantee about where requests are processed (approved by Mike 2026-11-29)")
     a = ap.parse_args()
     sheets = []
     for batch, d in [(1, a.listening), (2, a.listening / "batch2")]:
@@ -166,7 +171,8 @@ def main():
     todo = s[~s.clip_id.isin(done.clip_id)]
     if a.limit:
         todo = todo.sample(a.limit, random_state=0)
-    client = genai.Client(http_options=types.HttpOptions(timeout=120_000))    # ms per request
+    client = genai.Client(vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=a.location,
+                          http_options=types.HttpOptions(timeout=180_000))    # ms per request
     res = []
     with ThreadPoolExecutor(a.workers) as ex:
         for i, r in enumerate(ex.map(lambda r: fn(client, a.model, r), todo.itertuples()), 1):

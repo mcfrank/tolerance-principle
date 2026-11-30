@@ -232,77 +232,81 @@ and the `coding_sheet_batch2` sheet.
 
 `key.csv` holds stratum, verb, CDI status and window counts, and stays out of coders' view.
 
-### Gemini as a listener: pilot on the 349 clips (`19_gemini_rater.py`, `20_gemini_summary.py`, 2026-11-29)
+### Gemini as a listener: pilot on the 349 clips (`19_gemini_rater.py`, `20_gemini_summary.py`, `run_gemini.sh`, 2026-11-29)
 
 *This subsection drafted with Claude Fable 5.2; not yet reviewed by a human. No human codes
 exist yet, so nothing here is validated against a listener.*
 
-**Bottom line.** Gemini 2.5 Flash is not usable as a judge when it is told the ASR word: it
-then accepts the word almost every time. Transcribing the whole clip without seeing the word
-behaves sensibly on the built-in checks. Under that protocol the word turns up in a
-target-child utterance for 28% of tokens of unticked verbs and 38% of tokens of ticked verbs
-at 22+ months. But it also does so for 35% of filtered tokens under 14 months, so its speaker
-attribution has the same weakness as the classifiers'.
+**Bottom line.** Gemini 4 Argon is a much better listener than Gemini 2.5 Flash, which accepts
+almost any word it is shown. With Argon, child-labelled tokens of verbs the parent ticked are
+confirmed more often than tokens of unticked verbs on every measure, and unticked verbs are
+still confirmed for roughly a third to a half of tokens. That fits some unticked verbs being
+really produced. It is not established: Argon also hears a child word in 31–50% of the
+filtered tokens under 14 months, which cannot all be real.
 
-**Setup.** Vertex AI, the lab's Gemini project, `us-central1`, `gemini-2.5-flash`, audio sent
-inline. The model was told nothing about age, stratum or the CDI. Newer models (Gemini 4
-Argon, 3.8 Flash) are only served from Vertex's global endpoint in this project and were not
-used.
+**Setup.** Vertex AI, the lab's Gemini project, audio sent inline. `gemini-2.5-flash` ran in
+`us-central1`. `gemini-4-argon` is only served from the global endpoint, which gives no
+guarantee about where requests are processed; Mike approved that for this pilot. Neither
+model was told the child's age, the stratum or the CDI.
 
-**Protocol 1: the coder task** (two calls: speaker and speech type for the target window,
-then the ASR word is shown and it judges a match). 348 of 349 clips coded.
+**Protocol 1: the coder task.** Two calls: speaker and speech type for the target window,
+then the ASR word is shown and the model judges a match. "Child word" = target child speaking,
+a recognisable word, and the ASR word matches or partly matches. 348 of 349 clips per model.
 
-| stratum | n | says child | says the ASR word matches | "child word" | own transcription of the window contains the word |
+| stratum | n | Flash: word matches | Flash: child word | Argon: word matches | Argon: child word |
 |---|---|---|---|---|---|
-| A: <14 mo, all filters passed | 60 | 0.75 | 0.78 | 0.48 [0.36, 0.61] | 0.08 |
-| B: <14 mo, low acoustic support | 30 | 0.83 | 0.47 | 0.23 [0.12, 0.41] | 0.07 |
-| C: 26+ mo, all filters passed | 50 | 0.72 | 0.92 | 0.68 [0.54, 0.79] | 0.24 |
-| D: 26+ mo, low acoustic support | 30 | 0.83 | 0.70 | 0.53 [0.36, 0.70] | 0.07 |
-| E: 26+ mo irregular verbs | 59 | 0.92 | 0.83 | 0.76 [0.64, 0.85] | 0.14 |
-| F: adult control | 20 | 0.05 | 1.00 | 0.05 [0.01, 0.24] | 0.15 |
-| G: 22+ mo, unticked verbs | 59 | 0.83 | 0.90 | 0.68 [0.55, 0.78] | 0.14 |
-| H: 22+ mo, ticked verbs | 40 | 0.88 | 0.90 | 0.80 [0.65, 0.90] | 0.18 |
+| A: <14 mo, all filters passed | 60 | 0.78 | 0.48 [0.36, 0.61] | 0.73 | 0.50 [0.38, 0.62] |
+| B: <14 mo, low acoustic support | 30 | 0.47 | 0.23 [0.12, 0.41] | 0.20 | 0.07 [0.02, 0.21] |
+| C: 26+ mo, all filters passed | 50 | 0.92 | 0.68 [0.54, 0.79] | 0.96 | 0.94 [0.84, 0.98] |
+| D: 26+ mo, low acoustic support | 29–30 | 0.70 | 0.53 [0.36, 0.70] | 0.48 | 0.34 [0.20, 0.53] |
+| E: 26+ mo irregular verbs | 59 | 0.83 | 0.76 [0.64, 0.85] | 0.63 | 0.54 [0.42, 0.66] |
+| F: adult control | 20 | 1.00 | 0.05 [0.01, 0.24] | 1.00 | 0.15 [0.05, 0.36] |
+| G: 22+ mo, unticked verbs | 59–60 | 0.90 | 0.68 [0.55, 0.78] | 0.57 | 0.47 [0.35, 0.59] |
+| H: 22+ mo, ticked verbs | 40 | 0.90 | 0.80 [0.65, 0.90] | 0.80 | 0.78 [0.62, 0.88] |
 
-- The adult control passes on speaker (95% adult).
-- Shown the word, the model says it matches 47–100% of the time, including 78% under 14
-  months. Its own transcription of the window, written before seeing the word, contains it
-  7–24% of the time, and only 15% for clear adult speech. So it anchors on the word it is
-  shown, and it cannot localise a sub-second window.
-- It heard no regularised form in any clip, including the 30 irregular-verb tokens that
-  BabAR scored as most regularised-sounding.
+- **Flash anchors on the word it is shown.** It says "match" for 47% of the tokens BabAR's
+  scores do not support under 14 months, and 90% for both verb strata. Argon says 20% and
+  separates the verb strata (unticked minus ticked: −0.31 [−0.49, −0.13]).
+- **Speakers.** Flash calls the adult control adult 95% of the time, Argon 85%.
+- **Regularised forms.** Flash heard none. Argon heard one, among the 59 irregular-verb
+  clips, and coded 16 of those as unclear.
+- **The models disagree a lot on this protocol:** kappa 0.31 for speaker and 0.30 for child
+  word.
 
 **Protocol 2: whole-clip transcription with speaker labels**, ASR word never shown. The
-script then checks who says the word. 325 of 349 clips coded; the 24 failures are truncated
-outputs and are not random (7 of the 30 clips in stratum B).
+script then checks who says the word (exact word form only). Coded: 341 clips for Flash,
+347 for Argon. The prompt gained a length limit on babble after Flash's first pass truncated
+24 outputs; 16 Flash clips were coded with the amended prompt.
 
-| stratum | n | word in a target-child utterance | word only in an adult utterance | word nowhere |
+| stratum | Flash: in a target-child utterance | Argon: in a target-child utterance | Argon: only in an adult utterance | Argon: nowhere |
 |---|---|---|---|---|
-| A: <14 mo, all filters passed | 54 | 0.35 [0.24, 0.49] | 0.09 | 0.56 |
-| B: <14 mo, low acoustic support | 23 | 0.00 [0.00, 0.14] | 0.09 | 0.87 |
-| C: 26+ mo, all filters passed | 49 | 0.59 [0.45, 0.72] | 0.08 | 0.33 |
-| D: 26+ mo, low acoustic support | 28 | 0.11 [0.04, 0.27] | 0.11 | 0.75 |
-| E: 26+ mo irregular verbs | 54 | 0.35 [0.24, 0.49] | 0.11 | 0.54 |
-| F: adult control | 20 | 0.10 [0.03, 0.30] | 0.75 | 0.10 |
-| G: 22+ mo, unticked verbs | 57 | 0.28 [0.18, 0.41] | 0.11 | 0.61 |
-| H: 22+ mo, ticked verbs | 40 | 0.38 [0.24, 0.53] | 0.02 | 0.60 |
+| A: <14 mo, all filters passed | 0.34 [0.23, 0.47] | 0.31 [0.20, 0.43] | 0.02 | 0.44 |
+| B: <14 mo, low acoustic support | 0.00 [0.00, 0.12] | 0.00 [0.00, 0.11] | 0.07 | 0.90 |
+| C: 26+ mo, all filters passed | 0.58 [0.44, 0.71] | 0.56 [0.42, 0.69] | 0.04 | 0.40 |
+| D: 26+ mo, low acoustic support | 0.10 [0.04, 0.26] | 0.23 [0.12, 0.41] | 0.10 | 0.67 |
+| E: 26+ mo irregular verbs | 0.34 [0.24, 0.47] | 0.31 [0.20, 0.43] | 0.10 | 0.59 |
+| F: adult control | 0.10 [0.03, 0.30] | 0.00 [0.00, 0.17] | 0.84 | 0.16 |
+| G: 22+ mo, unticked verbs | 0.27 [0.17, 0.39] | 0.30 [0.20, 0.43] | 0.05 | 0.60 |
+| H: 22+ mo, ticked verbs | 0.38 [0.24, 0.53] | 0.45 [0.31, 0.60] | 0.05 | 0.45 |
 
-- **Controls behave.** For adult speech the word is found 90% of the time and placed with an
-  adult 75% of the time. For tokens BabAR's scores do not support (B, D) the word is found in
-  a child utterance 0–11% of the time. So two independent acoustic models agree on which
-  words are invented.
-- **Unticked against ticked verbs.** 28% against 38%, a difference of 10 points with
-  overlapping intervals. About 60% of child-labelled verb tokens in both strata are found
-  nowhere in the clip.
-- **Speaker attribution is not solved.** Under 14 months, 35% of the filtered tokens are
-  heard as words from the target child. Infants that young are not saying these words, so
-  these are probably siblings or adults, and Gemini mislabels them as VTC and BabAR do. The
-  same error at 22+ months would inflate both G and H.
-- **Recall on child speech is unknown.** A word missed in a child's unclear speech counts as
-  "nowhere", so 28% and 38% are lower bounds on confirmed tokens and not rates of real
-  production.
+- **The controls behave for both models.** Adult speech is found and placed with an adult.
+  Tokens BabAR's scores do not support are rarely found in a child utterance. So three
+  acoustic models agree on which words are invented.
+- **The models agree better here:** kappa 0.54 for "word in a target-child utterance" and 0.70
+  for "word anywhere in the clip".
+- **Unticked against ticked verbs (Argon):** 30% against 45% blind, and 47% against 78% when
+  shown the word.
+- **The under-14-month floor is unexplained.** Both models hear the word from the target
+  child in about a third of the filtered tokens under 14 months (half when shown the word).
+  Siblings, adult speech in a child-like register, and babble that sounds like a short word
+  are all possible. A quick check argues against babble being the main source: child-labelled
+  verb tokens under 12 months have nearly the adults' distribution (the same top verbs; 36%
+  have two phonemes or fewer against 29% for adults).
+- **Recall on child speech is unknown,** so the blind rates are lower bounds on confirmed
+  tokens, not rates of real production.
 
-**Next.** Compare both protocols with the RA's codes when they return (`20_gemini_summary.py`
-takes the coded sheets). Do not scale up before that.
+**Next.** Compare both protocols and both models with the RA's codes when they return
+(`20_gemini_summary.py` takes the coded sheets). Do not scale up before that.
 
 ## Pilot 2: full BabAR run (2026-11-29)
 
