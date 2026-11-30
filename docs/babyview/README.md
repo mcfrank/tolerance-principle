@@ -307,6 +307,93 @@ under-corrects after 12 months. False tokens appear to grow with how much the ch
 vocalises, so the next thing to try is a rate per second of child vocalisation, and
 restricting verb matching to verbs with enough adult tokens.
 
+### Aim 1 follow-up: a child-speech exposure, and the next-CDI check (`16_aim1_tables.py`, `17_aim1_rates.py`)
+
+**Bottom line.** False verb tokens track how much the child vocalises, not how much the
+adults say. A model with both terms, fitted under 12 months, cuts the drift by 14–18 months
+from 1.55 to 1.30 times expected (1.19 with a per-child scale) but does not remove it.
+Whether the remaining excess on verbs the parent has not ticked is real production cannot
+be settled from these data: counts of unticked verbs predict the next CDI only weakly.
+
+**Exposures.** Within-child change in child-labelled verb tokens from under 12 months
+(ratio of rates, 14–15 children):
+
+| exposure | 12–14 months | 14–18 months |
+|---|---|---|
+| per adult verb token | 1.48 [1.02, 2.07] | 1.69 [1.25, 2.23] |
+| per hour of child speech (VTC rerun) | 1.22 [1.00, 1.43] | 1.34 [1.06, 1.53] |
+| per hour of the transcript's child-labelled stretches | 1.03 [0.84, 1.25] | 1.21 [0.92, 1.43] |
+
+The last row is partly circular (the tokens sit inside those stretches), so the rerun's
+child speech is the exposure used below.
+
+**Two-term model**, fitted to recordings under 12 months:
+K = 0.0085 × (adult verb tokens) + 298 × (hours of child speech).
+
+- The child-speech term carries 90% of the expected false tokens under 12 months.
+- The adult-token coefficient (0.0085) is close to the acoustic leakage estimate above
+  (0.010–0.016 per adult token), so the two agree on how much real leakage there is.
+
+Observed / expected for all whitelist verbs:
+
+| age (months) | adult tokens only | both terms | both, per-child scale (15 children) |
+|---|---|---|---|
+| <10 | 0.88 [0.55, 1.38] | 0.93 [0.75, 1.18] | (fitted) |
+| 10–12 | 1.09 [0.76, 1.53] | 1.04 [0.84, 1.33] | (fitted) |
+| 12–14 | 1.32 [0.92, 1.80] | 1.24 [1.02, 1.44] | 1.13 [0.98, 1.25] |
+| 14–18 | 1.55 [1.17, 1.85] | 1.30 [1.08, 1.49] | 1.19 [1.05, 1.33] |
+| 18–22 | 1.62 [1.26, 2.06] | 1.28 [1.11, 1.50] | 1.31 [1.13, 1.54] |
+| 22–26 | 2.48 [1.85, 3.16] | 1.64 [1.31, 1.97] | 1.79 [1.42, 2.10] |
+| 26–30 | 3.45 [2.62, 4.38] | 2.11 [1.74, 2.38] | 2.65 [1.75, 3.37] |
+| 30+ | 3.54 [2.74, 5.04] | 2.36 [2.05, 2.78] | 2.79 [1.95, 4.11] |
+
+**CDI verbs, observed / expected under the two-term model** (refitted on CDI verbs):
+
+| CDI age | not ticked | ticked |
+|---|---|---|
+| <14 | 1.16 [0.95, 1.48] | – |
+| 14–18 | 1.53 [1.13, 1.84] | 1.54 [1.30, 1.83] |
+| 18–22 | 1.33 [1.09, 1.56] | 1.93 [1.70, 2.21] |
+| 22–26 | 1.54 [1.25, 2.00] | 2.54 [2.23, 2.75] |
+| 26+ | 1.55 [1.27, 2.04] | 2.76 [2.43, 3.06] |
+
+Unticked verbs no longer climb after 14 months (they reached 3–4 times expected under the
+adult-only rate). This does not show the excess is false: child speech includes real speech,
+so this exposure would absorb real but unreported verbs as well.
+
+**Calls on single verbs.** A verb counts as above the false level if K ≥ 3 and
+K > E + 2√(φE), with overdispersion φ = 10.7 estimated from unticked verbs under 18 months.
+For verbs with 50+ adult tokens in the window:
+
+| CDI age | ticked verbs above | unticked verbs above |
+|---|---|---|
+| 18–22 | 0.26 [0.13, 0.43] | 0.08 [0.03, 0.14] |
+| 22–26 | 0.48 [0.34, 0.58] | 0.15 [0.04, 0.32] |
+| 26+ | 0.47 [0.36, 0.57] | 0.13 [0.03, 0.33] |
+
+For verbs with 10–49 adult tokens the shares are 0.15 or less in every cell. At 18+ months
+a median of 20 of the 103 CDI verbs have 50+ adult tokens in the window, covering 24% of
+ticked verbs.
+
+**Next-CDI check.** Among verbs unticked at one CDI, are the ones ticked at the child's next
+CDI (median 3 months later; 903 of 5,991) those with more child-labelled tokens, compared
+with still-unticked verbs the adults say equally often (same log2 bin)?
+
+| recordings used | all verbs | 10–49 adult tokens | 50+ adult tokens |
+|---|---|---|---|
+| 2 months before the first CDI up to the next | 0.55 [0.51, 0.58] | 0.59 [0.54, 0.63] | 0.60 [0.54, 0.67] |
+| 2 months before the first CDI only | 0.51 [0.49, 0.53] | 0.58 [0.52, 0.64] | 0.55 [0.43, 0.65] |
+
+- There is a small signal, mostly from 22 months: verbs about to be ticked get 0.21
+  [0.16, 0.29] child-labelled tokens per adult token against 0.13 [0.10, 0.21] for those
+  that stay unticked.
+- Most of it comes from recordings after the first CDI, which fits the child starting to say
+  the verb between the two CDIs. Restricted to recordings before the first CDI, which is the
+  test of under-reporting at that CDI, the result is close to chance overall.
+- So these data neither confirm nor rule out real productions behind unticked verbs. A
+  listening stratum of child-labelled tokens of unticked verbs at 22+ months is the direct
+  test; the current listening sheet has no such stratum.
+
 ### Aim 2: can BabAR's frame scores find regularised forms? (`14_kws_score.py`, `15_kws_summary.py`)
 
 **Bottom line.** Not with this search. Regularised forms like "goed" are found no more often
