@@ -307,6 +307,56 @@ under-corrects after 12 months. False tokens appear to grow with how much the ch
 vocalises, so the next thing to try is a rate per second of child vocalisation, and
 restricting verb matching to verbs with enough adult tokens.
 
-### Aim 2
+### Aim 2: can BabAR's frame scores find regularised forms? (`14_kws_score.py`, `15_kws_summary.py`)
 
-Not yet run.
+**Bottom line.** Not with this search. Regularised forms like "goed" are found no more often
+at 30 months than under 12 months, relative to hits on the verb stem, and no more often in
+children whose parents report overregularising. The positive control fails too: correct
+regular pasts ("jumped") do not rise with age either. So the search is not sensitive to the
+past-tense ending, and the result says nothing about how often children overregularise.
+
+**Method.** Every segment the VTC rerun labels as the key child (331 hours) or another child
+(95 hours) was searched, plus adult segments from one recording in ten (74 hours). The search
+does not use the ASR transcript. For each keyword it finds the best alignment of the
+keyword's phonemes to BabAR's frame scores, followed by a 0.2 s pause, and scores it against
+BabAR's own best decode (0 = the decode contains the keyword; `test_kws_score.py` checks this
+on synthetic input). A hit is a score of at least −τ per phoneme. Keywords, for 66 irregular
+verbs with attested overregularisations: the stem, the regularised form, and decoys (the stem
+plus b or g where the ending is d, p or k where it is t). The same for 38 regular verbs on the
+CDI as a positive control.
+
+**Key-child segments, τ = 1** (per 1,000 stem hits; child-level bootstrap 95%):
+
+| age (months) | children | stem hits per hour | regularised | decoy | regularised − decoy | regular past − decoy (control) |
+|---|---|---|---|---|---|---|
+| <12 | 17 | 44 | 111 [82, 141] | 53 [40, 60] | 59 [28, 90] | 40 [−13, 82] |
+| 12–18 | 22 | 65 | 143 [114, 169] | 56 [44, 66] | 87 [66, 107] | 51 [37, 64] |
+| 18–22 | 22 | 77 | 103 [78, 128] | 37 [27, 47] | 66 [49, 83] | 48 [16, 80] |
+| 22–26 | 15 | 115 | 77 [59, 99] | 29 [22, 40] | 47 [32, 67] | 40 [18, 56] |
+| 26–30 | 14 | 134 | 75 [59, 95] | 30 [25, 35] | 45 [29, 66] | 56 [21, 85] |
+| 30+ | 12 | 148 | 82 [74, 93] | 37 [31, 41] | 45 [38, 56] | 60 [40, 79] |
+
+- **Stems are found.** Stem hits per hour rise 3.4 times with age (6 times at τ = 0.1), so the
+  search does respond to children's words.
+- **The excess over decoys is not a signal.** It is largest under 18 months and is the same
+  size in adult and other-child segments. The decoys are not matched for how common the final
+  consonant is (d and t are far more frequent than b, g, p and k), so the under-12-month rows
+  are the better floor.
+- **Near-exact matches (τ = 0.1) are too rare.** In 331 hours there are 30 regularised hits
+  against 9.5 expected from decoys, 11 of them under 18 months, and only 19 regular pasts.
+- **Looser matches (τ = 2)** give the same flat pattern at a higher floor.
+- **Parent report.** 5 of 22 children have an overregularised form ticked on the CDI. At 22+
+  months their excess is 43 [32, 61] per 1,000 stem hits against 49 [41, 64] for the other 12
+  with recordings at that age.
+- **Look-alikes remain.** The most-hit regularised forms include "eated", "putted", "hided"
+  and "sitted", which sound like the stem plus "it" before a pause. The pause rule does not
+  remove these.
+
+**Limits.** One search configuration (0.2 s pause, no word-boundary check at the start of the
+keyword, greedy-relative scores). Short stems also match inside longer words, which inflates
+stem counts. Segments from the existing transcript's child labels were not searched, because
+they overlap the rerun's.
+
+**What this means.** The pre-stated signal test fails. Before any more search design, the
+useful check is whether BabAR can hear the ending at all: take tokens the ASR transcribed as
+a regular past and as the bare stem, and see whether the frame scores separate them.
