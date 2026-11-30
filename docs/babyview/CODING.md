@@ -54,6 +54,7 @@ the transcript's word timing is wide; code the target window only.
 
 A second set of 100 clips, `u001.wav` to `u100.wav`, with its own sheet. It is coded exactly
 as above, with the same columns. On ccn2 it is in
-`/data2/mcfrank/tp_babyview/listening/batch2/` (`clips/`, `sheet.csv`). It is not on Drive
-yet. Every target word in this batch is a verb, from children of about 20 months and older.
+`/data2/mcfrank/tp_babyview/listening/batch2/` (`clips/`, `sheet.csv`). On Drive the clips
+are in two zips in the same folder (`batch2_clips_part1of2`, `batch2_clips_part2of2`) and the
+sheet is the `coding_sheet_batch2` Google Sheet. Every target word in this batch is a verb, from children of about 20 months and older.
 Expect about 45 minutes; 27 rows are marked for double coding.

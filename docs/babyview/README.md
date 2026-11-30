@@ -215,8 +215,9 @@ rows. `key.csv` holds the strata and scores. Coding instructions are in `CODING.
 
 It was added after the pilot 2 results below, to test directly whether child-labelled tokens
 of verbs the parent has not ticked are real productions. There are 100 clips in
-`listening/batch2/` on ccn2 (private; not on Drive yet), with the same sheet columns as the
-first batch.
+`listening/batch2/` on ccn2 (private), with the same sheet columns as the first batch. They
+were uploaded to the Stanford Drive folder `babyview-babar-check` on 2026-11-29 as two zips
+and the `coding_sheet_batch2` sheet.
 
 - **Frame:** tokens labelled KCHI, of CDI checklist verbs, in recordings from 2 months before
   to 3 months after a CDI given at 22+ months. That is 7,243 tokens of unticked verbs and
