@@ -1057,3 +1057,69 @@ At 18 months or less only 5 of 210 scorable words are true; Argon keeps 35 to 56
 **Limits.** The reference's limits above all apply: exact-word matching, few older children,
 and speech the coders had no row for. The prompts were tried on this set, so a fresh
 human-coded sample is needed to test whichever setup is chosen.
+
+## Human codes for batch 2: ticked and unticked CDI verbs (`31_batch2_checks.py`, 2026-12-01)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** Batch 2 is the first human-coded sample of child-labelled tokens with no
+child-voice filter. At 22 months and older, for CDI verbs:
+
+- **The speaker is usually right.** The target child is speaking in 0.84 [0.75, 0.92] of clips.
+- **The word is right in half.** The target child says the verb in 0.50 [0.39, 0.62].
+- **Parents miss verbs.** For verbs the parent did not tick, the child really says the verb in
+  0.43 of clips, and in at least one clip for 26 of 51 child-verb pairs.
+
+**Sample.** 100 clips from 14 children (6 in multi-child homes), 39 verbs: 60 tokens of
+unticked verbs and 40 of ticked verbs, at most 2 per child and verb. One coder, the same as
+batch 1, so there is still no measure of agreement between coders. Only the code columns were
+read. The coder's `OTHER_CHI` was read as `OTHER_CHILD`.
+
+**What each clip was.**
+
+| | Clips | Target-child word | Target child, no word | Target child, other word | Other child | Adult |
+|---|---|---|---|---|---|---|
+| Unticked | 60 | 0.43 [0.32, 0.56] | 0.27 | 0.12 | 0.10 | 0.08 |
+| Ticked | 40 | 0.60 [0.45, 0.74] | 0.15 | 0.12 | 0.08 | 0.05 |
+| All | 100 | 0.50 [0.39, 0.62] | 0.22 | 0.12 | 0.09 | 0.07 |
+
+"Target-child word" counts a partial match; with exact matches only it is 0.33 and 0.52.
+Unticked minus ticked is −0.17 [−0.37, 0.01], children resampled.
+
+**By age and home.**
+
+| Group | Clips (children) | Target child speaking | Other child | Adult | Target-child word |
+|---|---|---|---|---|---|
+| 22–26 months | 43 (10) | 0.74 | 0.14 | 0.12 | 0.35 [0.22, 0.50] |
+| 26–30 months | 29 (10) | 0.86 | 0.10 | 0.03 | 0.48 [0.31, 0.66] |
+| 30 months and over | 25 (8) | 1.00 | 0.00 | 0.00 | 0.80 [0.61, 0.91] |
+| Single-child homes | 66 (8) | 0.91 | 0.02 | 0.08 | 0.50 [0.38, 0.62] |
+| Multi-child homes | 34 (6) | 0.71 | 0.24 | 0.06 | 0.50 [0.34, 0.66] |
+
+**Parent report.**
+
+- **Unticked verbs confirmed:** 26 of 51 child-verb pairs have at least one clip where the
+  coder heard the target child say the verb; 11 of 14 children have at least one such verb.
+- **Timing does not explain it:** 0.42 confirmed when the recording is within a month of the
+  CDI (36 clips), 0.46 later (24).
+
+**The classifier rerun at the token.**
+
+- **Adult segment at the token** (9 clips): an adult in 0.44, against 0.03 without (91).
+- **No key-child segment at the token** (9 clips): another child in 0.33, against 0.07 with.
+
+**Argon against the coder on these clips.** Sensitivity 0.92, specificity 0.74, precision
+0.78, kappa 0.66 for "target-child word". Its 13 false alarms were 4 other-child, 3 adult and
+6 target-child clips with no word or another word.
+
+**Reading.**
+
+- **At these ages content is the larger error.** A third of clips are the right child with
+  the wrong word or no word; 16% are the wrong speaker.
+- **Accuracy rises steeply with age,** as the base-rate account predicts. The verb model in
+  single-child homes implied 0.46, 0.63 and 0.68 real at 22–26, 26–30 and 30+ months.
+- **It fits the paper's annotations.** Those gave about 0.4 at 18 to 24 months.
+- **Sibling speech is confined to multi-child homes** (0.24 against 0.02).
+
+**Limits.** Verbs on the CDI checklist only, and only verbs with a child-labelled token. One
+coder. The age bands hold 25 to 43 clips each.
