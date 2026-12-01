@@ -792,3 +792,48 @@ child 310,723.
 **Limits.** The frame script's private tables (`p2/audit_frame.csv.gz`,
 `p2/audit_untranscribed.csv.gz`) stay on ccn2. The CDI match is by lowercase word form and
 ignores multi-word items.
+
+## The BabyView paper's hand annotations, second round (2026-12-01)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** In the one round of the paper's annotations we could reach, only 16 of 54
+utterances the 2024 pipeline labelled as the key child were the key child according to the
+human coders (0.30). The rest were adults. This scores the 2024 pipeline, not the 2026.1
+transcripts, and it covers two infants.
+
+**Source.** The paper (arXiv 2406.10447) scored its ASR and speaker labels against 2,242
+hand-annotated utterances in two rounds. The second round is a Google Sheet in the lab
+Drive: 295 utterances in 31 thirty-second snippets from 2 children aged 9 to 16 months, split
+between two coders with no double coding. Only the label and time columns were read. The
+first round (353 snippets, 25 children) has not been located.
+
+**Classifier label (rows) against human label (columns).**
+
+| | Key child | Other child | Female adult | Male adult | None |
+|---|---|---|---|---|---|
+| **Key child** | 16 | 1 | 21 | 16 | 0 |
+| **Other child** | 1 | 4 | 2 | 1 | 0 |
+| **Female adult** | 0 | 1 | 123 | 15 | 0 |
+| **Male adult** | 1 | 0 | 21 | 57 | 0 |
+| **None** | 0 | 1 | 8 | 4 | 2 |
+
+- **Key-child precision:** 16 of 54, 0.30 (Wilson interval 0.19 to 0.43, ignoring clustering
+  in two children).
+- **Key-child recall:** 16 of 18, 0.89.
+
+**The paper's table may have its columns swapped.** The public scoring script
+(`transcriptions_benchmark/annotation_analysis.rmd` in `babyview-project/babyview-dataset`)
+computes true positives over predicted and names it recall, and true positives over actual
+and names it precision. The paper reports key-child "precision 0.73, recall 0.45" at 6 to 18
+months. This round's low precision and high recall fit the swapped reading. Confirming it
+needs the first round.
+
+**Limits.**
+
+- **Old pipeline.** Labels were assigned per ASR utterance from the 2020 voice type
+  classifier. The 2026.1 transcripts label each word, so these rates do not carry over.
+- **No content scoring yet.** Whether the ASR text matches the human text needs the text
+  columns, which must be scored on ccn2 and not read into an AI session.
+- **Reference rows are ASR utterances,** so speech the ASR missed entirely is not in the
+  sheet.
