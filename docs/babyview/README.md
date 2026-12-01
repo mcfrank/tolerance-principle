@@ -793,47 +793,97 @@ child 310,723.
 `p2/audit_untranscribed.csv.gz`) stay on ccn2. The CDI match is by lowercase word form and
 ignores multi-word items.
 
-## The BabyView paper's hand annotations, second round (2026-12-01)
+## The BabyView paper's hand annotations (`26_gold_rescore.py`, 2026-12-01)
 
 *Drafted with Claude Fable 5.2; not yet reviewed by a human.*
 
-**Bottom line.** In the one round of the paper's annotations we could reach, only 16 of 54
-utterances the 2024 pipeline labelled as the key child were the key child according to the
-human coders (0.30). The rest were adults. This scores the 2024 pipeline, not the 2026.1
-transcripts, and it covers two infants.
+**Bottom line.** Three things came out of the paper's 2,242 hand-labelled utterances:
 
-**Source.** The paper (arXiv 2406.10447) scored its ASR and speaker labels against 2,242
-hand-annotated utterances in two rounds. The second round is a Google Sheet in the lab
-Drive: 295 utterances in 31 thirty-second snippets from 2 children aged 9 to 16 months, split
-between two coders with no double coding. Only the label and time columns were read. The
-first round (353 snippets, 25 children) has not been located.
+1. **The paper's Table 2 has precision and recall swapped.** Recomputing from the sheets
+   reproduces its numbers with the two column names reversed.
+2. **The 2024 pipeline's key-child labels were right 44% of the time at 18 months or less
+   and 63% above.** Most errors were adults.
+3. **These labels cannot settle how precise the 2026.1 labels are.** On the same snippets
+   2026.1 looks no more precise than 2024 and labels far fewer utterances as the key child,
+   but the reference is too coarse to score single words.
 
-**Classifier label (rows) against human label (columns).**
+**Source.** The paper (arXiv 2406.10447) had two coders label the speaker of each ASR
+utterance in 30 s snippets, in two rounds kept in the lab Drive:
 
-| | Key child | Other child | Female adult | Male adult | None |
+- **Round 1:** 1,947 utterances in 280 snippets from 25 children. 66 rows were added by the
+  coders where one ASR utterance held two speakers.
+- **Round 2:** 295 utterances in 31 snippets from 2 children aged 9 to 16 months.
+
+Only the label and time columns were read; file names and text were not. Ages for round 1
+come from the public sample list, matched to the sheet by snippet time and list order. Six
+snippets could fall in either age group; assigning them the other way changes no figure
+below by more than 0.01 at 18 months or less.
+
+**The swap.** The public script (`transcriptions_benchmark/annotation_analysis.rmd` in
+`babyview-project/babyview-dataset`) divides true positives by predicted and calls it recall,
+and by actual and calls it precision. Recomputed, with the paper's figures beside them:
+
+| Age | Speaker | Correct / classifier (precision) | Correct / human (recall) | Paper "precision" | Paper "recall" |
 |---|---|---|---|---|---|
-| **Key child** | 16 | 1 | 21 | 16 | 0 |
-| **Other child** | 1 | 4 | 2 | 1 | 0 |
-| **Female adult** | 0 | 1 | 123 | 15 | 0 |
-| **Male adult** | 1 | 0 | 21 | 57 | 0 |
-| **None** | 0 | 1 | 8 | 4 | 2 |
+| 18 months or less | Adult | 0.79 | 0.66 | 0.66 | 0.79 |
+| | Key child | 0.44 | 0.72 | 0.73 | 0.45 |
+| | Other child | 0.38 | 0.63 | 0.63 | 0.39 |
+| Over 18 months | Adult | 0.81 | 0.67 | 0.64 | 0.77 |
+| | Key child | 0.63 | 0.78 | 0.76 | 0.62 |
+| | Other child | 0.43 | 0.62 | 0.60 | 0.38 |
 
-- **Key-child precision:** 16 of 54, 0.30 (Wilson interval 0.19 to 0.43, ignoring clustering
-  in two children).
-- **Key-child recall:** 16 of 18, 0.89.
+Overall agreement is 0.66, as in the paper. The older group's figures differ from the paper
+by up to 0.04, probably from the age assignment.
 
-**The paper's table may have its columns swapped.** The public scoring script
-(`transcriptions_benchmark/annotation_analysis.rmd` in `babyview-project/babyview-dataset`)
-computes true positives over predicted and names it recall, and true positives over actual
-and names it precision. The paper reports key-child "precision 0.73, recall 0.45" at 6 to 18
-months. This round's low precision and high recall fit the swapped reading. Confirming it
-needs the first round.
+**What the human heard when the 2024 pipeline said key child.**
 
-**Limits.**
+| Age (months) | Utterances | Children | Key child | Other child | Adult | None |
+|---|---|---|---|---|---|---|
+| under 12 | 98 | 14 | 0.41 | 0.09 | 0.44 | 0.06 |
+| 12–18 | 237 | 18 | 0.46 | 0.02 | 0.47 | 0.05 |
+| 18–24 | 57 | 7 | 0.65 | 0.04 | 0.25 | 0.07 |
+| 24 and over | 62 | 2 | 0.61 | 0.02 | 0.26 | 0.11 |
+| **18 or less** | 335 | 25 | 0.44 [0.37, 0.53] | 0.04 | 0.46 | 0.05 |
+| **over 18** | 119 | 7 | 0.63 [0.54, 0.77] | 0.03 | 0.25 | 0.09 |
 
-- **Old pipeline.** Labels were assigned per ASR utterance from the 2020 voice type
-  classifier. The 2026.1 transcripts label each word, so these rates do not carry over.
-- **No content scoring yet.** Whether the ASR text matches the human text needs the text
-  columns, which must be scored on ccn2 and not read into an AI session.
-- **Reference rows are ASR utterances,** so speech the ASR missed entirely is not in the
-  sheet.
+Intervals resample children. Of the 302 utterances the coders gave to the key child, the
+classifier labelled 223 key child, 37 adult, 17 other child and 25 nothing.
+
+**The same snippets in 2026.1.** Old file names were mapped to 2026.1 video ids through the
+Airtable export: 290 of 353 sampled snippets are in the release, and 209 snippets (1,385
+utterance spans, 22 children) could be scored. Each 2026.1 word takes the human label of the
+utterance span holding its midpoint; an utterance takes the majority label of its words.
+
+| Age | Pipeline | Labelled key child | Precision | Recall | Errors: adult / other child / none |
+|---|---|---|---|---|---|
+| 18 months or less | 2024 | 184 | 0.45 [0.35, 0.58] | 0.72 [0.62, 0.82] | 0.45 / 0.02 / 0.05 |
+| | 2026.1 | 57 | 0.33 [0.23, 0.44] | 0.16 [0.09, 0.22] | 0.42 / 0.16 / 0.05 |
+| Over 18 months | 2024 | 92 | 0.62 [0.51, 0.79] | 0.81 [0.78, 0.89] | 0.21 / 0.03 / 0.10 |
+| | 2026.1 | 55 | 0.65 [0.52, 0.88] | 0.51 [0.35, 0.70] | 0.11 / 0.04 / 0.15 |
+
+- **Fewer child labels.** At 18 months or less, 2026.1 labels 57 of these utterances as the
+  key child where the 2024 pipeline labelled 184.
+- **Untranscribed child utterances.** Of the utterances the coders gave to the key child,
+  2026.1 has no word at all in 80 of 116 at 18 months or less and 23 of 70 above. Many of
+  these are probably babble that the 2024 ASR wrote words over, which this analysis cannot
+  check without the text.
+- **Word level.** Of single words 2026.1 labels as the key child, 0.18 [0.10, 0.26] fall in
+  utterances the coders gave to the key child at 18 months or less (168 words) and 0.56
+  [0.49, 0.82] above (150 words).
+- **Alignment check.** Of 4,130 words 2026.1 places inside utterances the coders gave to an
+  adult, 86% carry an adult label, 3% key child and 10% none.
+
+**Why this does not settle 2026.1's precision.**
+
+- **The reference labels utterances, not words.** The 2024 utterance spans are coarse (often
+  whole seconds) and abut. A real child word between two adult utterances falls inside an
+  adult span. The 3% of words in adult spans that 2026.1 calls key child are 124 words, which
+  is most of the "adult" error in the word-level figure.
+- **Few older children.** 6 children over 18 months, 2 over 24.
+- **Disagrees with batch 1 on adults.** Our own listening check found adults behind 2–8% of
+  child-labelled verb tokens; this reference suggests 11–42%. The two differ in unit, filter,
+  children and word class, so neither is yet an estimate for all child speech.
+
+**Limits.** Round 2 could not be matched to recordings from label columns alone. The
+coders' "none" label is not defined in the sheet. Scoring content (did the child say the
+word the ASR wrote) needs the text columns on ccn2.
