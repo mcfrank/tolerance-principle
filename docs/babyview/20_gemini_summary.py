@@ -32,6 +32,7 @@ def derive(d):
     d = d.copy()
     d["chi"] = d.speaker.isin(["CHI", "OVERLAP_CHI_ADULT"])
     d["adult"] = d.speaker.isin(["ADULT_F", "ADULT_M"])
+    d["och"] = d.speaker.isin(["OTHER_CHILD", "OVERLAP_OTHER_CHILD"])   # the second is a coder's own label
     d["other"] = ~d.chi & ~d.adult
     d["match"] = d.word_match.isin(["MATCH", "PARTIAL"])
     d["child_word"] = d.chi & (d.speech_type == "WORD") & d.match
@@ -39,6 +40,7 @@ def derive(d):
     d["blind_match"] = [w in s for w, s in zip(d.asr_word.astype(str).str.lower(), said)]
     d["blind_child_word"] = d.chi & (d.speech_type == "WORD") & d.blind_match
     d["chi_nonword"] = d.chi & (d.speech_type != "WORD")
+    d["och_word"] = d.och & d.match          # another child said the word (speech_type is blank for non-CHI rows)
     return d
 
 
@@ -69,7 +71,8 @@ def main():
         coded[m] = derive(d[d.error == ""].merge(words, on=["clip_id", "batch"])).merge(key, on=["clip_id", "batch"])
     for name, p, b in [("human", a.human1, 1), ("human", a.human2, 2)]:
         if p:
-            h = derive(pd.read_csv(p, keep_default_na=False).assign(batch=b)).merge(key, on=["clip_id", "batch"])
+            h = pd.read_csv(p, keep_default_na=False).assign(batch=b).drop(columns=["asr_word"], errors="ignore")
+            h = derive(h.merge(words, on=["clip_id", "batch"])).merge(key, on=["clip_id", "batch"])
             coded[name] = pd.concat([coded.get(name), h])
 
     for m, d in coded.items():
@@ -78,13 +81,18 @@ def main():
         for s, g in d.groupby("stratum"):
             n = len(g)
             rows.append(dict(stratum=s, n=n, child=round(g.chi.mean(), 2), adult=round(g.adult.mean(), 2),
-                             other_or_unclear=round(g.other.mean(), 2),
+                             other_child=round(g.och.mean(), 2),
+                             other_or_unclear=round((g.other & ~g.och).mean(), 2),
                              child_not_a_word=round(g.chi_nonword.mean(), 2),
                              asr_word_matches=round(g.match.mean(), 2),
                              child_word=wilson(int(g.child_word.sum()), n),
                              blind_match=round(g.blind_match.mean(), 2),
-                             blind_child_word=wilson(int(g.blind_child_word.sum()), n)))
-        print(pd.DataFrame(rows).to_string(index=False))
+                             blind_child_word=wilson(int(g.blind_child_word.sum()), n),
+                             other_child_word=round(g.och_word.mean(), 2)))
+        t = pd.DataFrame(rows)
+        if m == "human":      # what_said is not read from the coded sheet, so the blind columns are empty
+            t = t.drop(columns=["blind_match", "blind_child_word"])
+        print(t.to_string(index=False))
         e = d[d.stratum.str.startswith("E_")]
         print("   irregular-verb stratum, form heard:", e.irregular_form.value_counts().to_dict())
         print("   all clips, form heard:", d.irregular_form.value_counts().to_dict())
@@ -133,6 +141,39 @@ def main():
                   f"kappa {kappa(sp(x.speaker_a), sp(x.speaker_b)):.2f}")
             print(f"   child word: agree {(x.child_word_a == x.child_word_b).mean():.2f}, "
                   f"kappa {kappa(x.child_word_a, x.child_word_b):.2f}")
+
+    if "human" in coded:
+        h = coded["human"][["clip_id", "batch", "child_word", "och_word", "chi", "och", "adult"]]
+
+        def score(label, x, col):
+            y, t = x[col].to_numpy(bool), x.child_word.to_numpy(bool)
+            tp, fp, fn, tn = (y & t).sum(), (y & ~t).sum(), (~y & t).sum(), (~y & ~t).sum()
+            print(f"   {label}: n {len(x)}, sensitivity {wilson(tp, tp + fn)}, specificity {wilson(tn, tn + fp)}, "
+                  f"precision {wilson(tp, tp + fp)}, kappa {kappa(y, t):.2f}")
+            fa = x[y & ~t]
+            if len(fa):
+                print(f"      false alarms ({len(fa)}): human heard another child say the word {fa.och_word.mean():.2f}, "
+                      f"target child but no word match {(fa.chi & ~fa.och_word).mean():.2f}, adult {fa.adult.mean():.2f}")
+
+        print("\n===== models against the human coder (truth = human 'child word') =====")
+        for m in a.models:
+            x = coded[m][["clip_id", "batch", "child_word"]].rename(columns={"child_word": "y"}).merge(h, on=["clip_id", "batch"])
+            score(f"{m}, coder task", x, "y")
+            if m in clips:
+                x = clips[m][["clip_id", "batch", "word_in_child"]].merge(h, on=["clip_id", "batch"])
+                score(f"{m}, whole clip", x, "word_in_child")
+        print("\n===== share called 'child word', by stratum, on clips the human coded =====")
+        hk = coded["human"]
+        tab = hk.groupby("stratum").agg(n=("child_word", "size"), human=("child_word", "mean"),
+                                        human_any_child=("och_word", "mean"))
+        tab["human_any_child"] += tab.human
+        for m in a.models:
+            x = coded[m].merge(hk[["clip_id", "batch"]], on=["clip_id", "batch"])
+            tab[f"{m} task"] = x.groupby("stratum").child_word.mean()
+            if m in clips:
+                x = clips[m].merge(hk[["clip_id", "batch"]], on=["clip_id", "batch"])
+                tab[f"{m} clip"] = x.groupby("stratum").word_in_child.mean()
+        print(tab.round(2).to_string())
 
 
 if __name__ == "__main__":

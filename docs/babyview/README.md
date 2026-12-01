@@ -234,8 +234,8 @@ and the `coding_sheet_batch2` sheet.
 
 ### Gemini as a listener: pilot on the 349 clips (`19_gemini_rater.py`, `20_gemini_summary.py`, `run_gemini.sh`, 2026-11-29)
 
-*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human. No human codes
-exist yet, so nothing here is validated against a listener.*
+*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human. It was written
+before any human codes existed; the batch 1 comparison is in the next subsection.*
 
 **Bottom line.** Gemini 4 Argon is a much better listener than Gemini 2.5 Flash, which accepts
 almost any word it is shown. With Argon, child-labelled tokens of verbs the parent ticked are
@@ -307,6 +307,85 @@ script then checks who says the word (exact word form only). Coded: 341 clips fo
 
 **Next.** Compare both protocols and both models with the RA's codes when they return
 (`20_gemini_summary.py` takes the coded sheets). Do not scale up before that.
+
+### Human codes for batch 1 (`20_gemini_summary.py`, `21_human_checks.py`, 2026-11-30)
+
+*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** One coder has coded all 249 batch 1 clips. Three things follow. The puzzling
+"child" words under 14 months are mostly another child, and mostly in one family. At 26+
+months the acoustic filter gives 82% real target-child words, but it also throws away tokens
+that are real half the time. Gemini 4 Argon is a fair judge of whether a child said the word
+and a poor judge of which child.
+
+**What was read.** Only the categorical columns of the coded sheet (`speaker`, `speech_type`,
+`word_match`, `irregular_form`, `double_code`, `coder`) were pulled from Drive and copied to
+ccn2. The free-text columns (`what_said`, `notes`) were not read. No second coder yet, so
+there is no human reliability figure and no ceiling to hold the models against.
+
+"Target-child word" = target child speaking, a recognisable word, and the ASR word matches
+or partly matches. Intervals are Wilson 95%.
+
+| stratum | n | target child | other child | adult | target child, not a word | ASR word matches | target-child word |
+|---|---|---|---|---|---|---|---|
+| A: <14 mo, all filters passed | 60 | 0.50 | 0.47 | 0.02 | 0.30 | 0.70 | 0.15 [0.08, 0.26] |
+| B: <14 mo, low acoustic support | 30 | 0.87 | 0.07 | 0.07 | 0.73 | 0.27 | 0.13 [0.05, 0.30] |
+| C: 26+ mo, all filters passed | 50 | 0.96 | 0.02 | 0.02 | 0.06 | 0.86 | 0.82 [0.69, 0.90] |
+| D: 26+ mo, low acoustic support | 30 | 0.80 | 0.10 | 0.07 | 0.13 | 0.63 | 0.50 [0.33, 0.67] |
+| E: 26+ mo irregular verbs | 59 | 0.81 | 0.08 | 0.08 | 0.17 | 0.63 | 0.49 [0.37, 0.62] |
+| F: adult control | 20 | 0.00 | 0.05 | 0.95 | 0.00 | 1.00 | 0.00 [0.00, 0.16] |
+
+- **Under 14 months, filtered tokens (A).** 47% are another child, and in 42% of clips
+  another child says the ASR word. This is concentrated: 28 other-child clips come from 6 of
+  the 18 children, and 20 of them from one child. The VTC rerun called all of these the key
+  child, so neither VTC version separates a sibling from the wearer. The coder heard a
+  target-child word in 9 clips, from 4 children.
+- **Under 14 months, unsupported tokens (B).** 73% are the target child making a sound that
+  is not a word, as expected for invented words.
+- **The filter at 26+ months.** By acoustic support over strata C, D and E: 73% target-child
+  words at support of 0.9 or more (83 clips), 45% below 0.5 (44 clips). The filter raises
+  precision and costs a lot of recall.
+- **Irregular verbs (E).** The coder marked no regularised form. The `irregular_form` column
+  is blank for 46 of the 59 clips, though the ASR word is an irregular verb form in all of
+  them, so this is weaker than it looks. The one clip Argon called regularised the coder
+  marked as an irregular past, not matching the ASR word.
+- **Coder's own labels.** Two clips have `OVERLAP_OTHER_CHILD`, which is not in the
+  instructions; they are counted as other child here. Two have speaker `CHI` with speech type
+  `NONE`.
+
+**Models against the coder** (truth = the coder's target-child word; 241–249 clips):
+
+| model, protocol | sensitivity | specificity | precision | kappa |
+|---|---|---|---|---|
+| Flash, coder task | 0.73 [0.64, 0.81] | 0.60 [0.52, 0.68] | 0.55 [0.46, 0.63] | 0.32 |
+| Flash, whole clip | 0.53 [0.43, 0.62] | 0.85 [0.78, 0.90] | 0.70 [0.59, 0.79] | 0.39 |
+| Argon, coder task | 0.82 [0.74, 0.89] | 0.71 [0.63, 0.78] | 0.65 [0.56, 0.72] | 0.51 |
+| Argon, whole clip | 0.56 [0.46, 0.66] | 0.89 [0.83, 0.93] | 0.77 [0.66, 0.86] | 0.48 |
+
+- **Argon cannot tell the children apart.** Of the 40 clips the coder gave to another child,
+  Argon gave 35 to the target child. Half of its 44 false alarms on the coder task are clips
+  where the coder heard another child say the word.
+- **Scored as "some child said the word",** Argon on the coder task has sensitivity 0.83,
+  specificity 0.82, precision 0.83 and kappa 0.64 (Flash: 0.71, 0.67, 0.70, 0.38).
+- **Among the 11 children with no other-child clip** (106 clips), Argon's precision for a
+  target-child word is 0.76, with sensitivity 0.81 and specificity 0.79.
+- **Adults.** Argon gave 9 of the coder's 30 adult clips to the child.
+- **Stratum shares.** Outside stratum A, Argon's share of target-child words is within 0.16
+  of the coder's in every stratum (C 0.94 against 0.82, D 0.34 against 0.50, E 0.54 against
+  0.49, B 0.07 against 0.13, F 0.15 against 0.00). In A it is 0.50 against 0.15; the coder's
+  share for any child is 0.57.
+- **The blind whole-clip protocol** misses nearly half of the coder's target-child words
+  (it requires the exact word form in the transcription) and is more specific.
+
+**What this changes.**
+
+- The infant null used for Aim 1 (child-labelled verb tokens under 12 months) contains
+  sibling speech, concentrated in a few families. It is not only adult leakage and invented
+  words.
+- Any use of Argon to confirm child-labelled tokens needs a way to handle other children:
+  restrict to families where none is heard, or model it.
+- A second coder on the 51 double-coded rows would give the human agreement that Argon's
+  kappa of 0.51 has to be read against.
 
 ## Pilot 2: full BabAR run (2026-11-29)
 
