@@ -963,3 +963,97 @@ labelled 1,070.
 - **Chance matches.** A child who says a word an adult said within 1.5 s can be counted as
   "adult said it".
 - **Speech with no row.** Coders saw only what the 2024 ASR transcribed.
+
+### Gemini 4 Argon on the same snippets (`28_gold_items.py`, `29_gold_argon.py`, `30_gold_argon_score.py`, `run_gold_argon.sh`, 2026-12-01)
+
+**Bottom line.** Argon helps above 18 months in both roles, and helps almost nothing below.
+
+- **As a blind transcriber** it gets 0.54 of its key-child words right above 18 months,
+  against 0.39 for 2026.1, and finds more of the coders' key-child words (0.52 against 0.35).
+- **As a verifier** of 2026.1's key-child words it separates true from false with an AUC of
+  0.81 to 0.86. Keeping words it gives 50 or more raises the true share from 0.39 to about
+  0.65 and keeps about 80% of the true words.
+- **Longer context did not help,** and the informed prompt helped a little as a verifier and
+  not at all as a transcriber.
+- **It still cannot tell a sibling from the wearer.**
+
+All of this rests on 4 or 5 children above 18 months, so it is a guide for choosing a setup
+and not an estimate of accuracy.
+
+**Method.** 229 snippets have audio in 2026.1. Argon was told nothing about age, the
+pipeline's speaker labels or the coders' text. Mike approved Vertex for further annotation on
+2026-12-01. About 2,500 calls in six conditions:
+
+- **Transcriber:** the 30 s snippet, no transcript. Argon returns utterances with times,
+  speaker and kind (words, babble, vocal). Scored like the pipelines in the section above.
+- **Verifier, 30 s:** the snippet plus a numbered list of words with times, one call per
+  snippet. Per word: who spoke, whether the word was said, and a 0–100 confidence that the
+  target child said it.
+- **Verifier, 3 s:** the same question for one word with 3 s either side.
+- **Prompts:** plain (who the target child is), or informed (the target child's voice is
+  closest to the microphone; what young children's words and non-words sound like; the two
+  usual mistakes of automatic transcripts).
+
+Verifier items are the 532 words 2026.1 labels as the key child (367 scorable, 66 true) plus
+300 adult-labelled controls.
+
+**Transcriber: words given to the key child.**
+
+| Age | System | Words (children) | Correct | Adult (said / in) | Other child (said / in) | Babble | Wrong word | Coder key-child words found |
+|---|---|---|---|---|---|---|---|---|
+| 18 months or less | 2026.1 | 210 (22) | 0.02 | 0.33 / 0.28 | 0.13 / 0.09 | 0.09 | 0.04 | 0.05 |
+| | Argon, plain | 111 (10) | 0.05 [0.01, 0.18] | 0.13 / 0.16 | 0.32 / 0.24 | 0.02 | 0.04 | 0.06 |
+| | Argon, informed | 98 (9) | 0.05 [0.00, 0.16] | 0.16 / 0.17 | 0.29 / 0.19 | 0.04 | 0.05 | 0.05 |
+| Over 18 months | 2026.1 | 160 (5) | 0.39 [0.00, 0.47] | 0.24 / 0.07 | 0.02 / 0.00 | 0.04 | 0.20 | 0.35 |
+| | Argon, plain | 175 (4) | 0.54 [0.00, 0.60] | 0.09 / 0.07 | 0.03 / 0.00 | 0.01 | 0.26 | 0.52 |
+| | Argon, informed | 170 (4) | 0.40 [0.10, 0.45] | 0.15 / 0.08 | 0.04 / 0.01 | 0.04 | 0.30 | 0.38 |
+
+At 18 months or less Argon marked 432 of the 493 utterances it gave to the target child as
+babble or other vocal sounds (plain prompt). A 3 s matching tolerance changes no share by more
+than 0.03.
+
+**Verifier, over 18 months** (157 scorable words, 61 true).
+
+| Context | Prompt | AUC | Kept at 50+ | True among kept | True words kept |
+|---|---|---|---|---|---|
+| 30 s | plain | 0.81 [0.77, 0.82] | 71 | 0.65 | 0.75 |
+| 30 s | informed | 0.84 [0.73, 0.84] | 79 | 0.62 | 0.80 |
+| 3 s | plain | 0.84 [0.68, 0.86] | 80 | 0.65 | 0.85 |
+| 3 s | informed | 0.86 [0.78, 0.86] | 78 | 0.67 | 0.85 |
+
+At 18 months or less only 5 of 210 scorable words are true; Argon keeps 35 to 56, of which
+0.07 to 0.11 are true.
+
+**Share Argon accepts (50+), by what the coders heard.**
+
+| Coders | Words | 30 s plain | 30 s informed | 3 s plain | 3 s informed |
+|---|---|---|---|---|---|
+| Key child said it | 66 | 0.76 | 0.80 | 0.83 | 0.85 |
+| Adult said it | 107 | 0.20 | 0.17 | 0.17 | 0.18 |
+| In adult speech | 68 | 0.12 | 0.10 | 0.12 | 0.10 |
+| Other child said it | 30 | 0.87 | 0.43 | 0.53 | 0.47 |
+| In other child speech | 19 | 0.58 | 0.53 | 0.42 | 0.37 |
+| Babble | 25 | 0.16 | 0.08 | 0.20 | 0.12 |
+| Wrong word | 41 | 0.10 | 0.27 | 0.20 | 0.10 |
+| Outside coded speech | 165 | 0.21 | 0.16 | 0.25 | 0.20 |
+| Adult-labelled controls | 300 | 0.01 | 0.01 | 0.02 | 0.02 |
+
+**Comparisons on the same words** (difference in AUC, children resampled).
+
+- **Informed minus plain:** +0.032 [−0.010, +0.060] at 30 s; +0.022 [+0.005, +0.062] at 3 s.
+- **30 s minus 3 s:** −0.028 [−0.268, +0.047] plain; −0.019 [−0.233, +0.001] informed.
+
+**Reading.**
+
+- **Siblings.** Of 49 words the coders gave to another child, Argon named the key child as
+  speaker for 28 to 41. The informed prompt's closest-voice cue halved acceptance of sibling
+  words in the 30 s context and did little at 3 s.
+- **Adults.** Argon often names the key child as the speaker at words the coders gave to an
+  adult (68 to 79 of 175), yet gives those words low confidence. The child may be
+  vocalising over the adult; the confidence answer is the useful one.
+- **Context.** The 30 s verifier also answers about several words in one call, so context
+  length and batching are confounded here.
+
+**Limits.** The reference's limits above all apply: exact-word matching, few older children,
+and speech the coders had no row for. The prompts were tried on this set, so a fresh
+human-coded sample is needed to test whichever setup is chosen.
