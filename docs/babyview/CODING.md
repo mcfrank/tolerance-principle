@@ -87,4 +87,6 @@ about two years old or older; a clearly older-sounding child is probably a sibli
 Put your initials in **`coder`**. 31 rows have `double_code = TRUE`. Expect 30–40 minutes.
 
 On ccn2 the batch is in `/data2/mcfrank/tp_babyview/listening/batch3/` (`clips/`,
-`sheet.csv`). The same data rules apply.
+`sheet.csv`). On Drive the clips are in eight zips in the same folder
+(`batch3_clips_part1of8` to `batch3_clips_part8of8`) and the sheet is the
+`coding_sheet_batch3` Google Sheet. The same data rules apply.

@@ -239,8 +239,9 @@ and the `coding_sheet_batch2` sheet.
 It was drawn after the batch 1 codes and the sibling refit (below) showed that another
 child's speech is the main speaker error in about half the homes. It measures how often a
 child-labelled verb token is another child at the ages that matter, and whether the VTC rerun
-can flag those tokens. There are 120 clips in `listening/batch3/` on ccn2 (private), not yet
-on Drive.
+can flag those tokens. There are 120 clips in `listening/batch3/` on ccn2 (private). They were
+uploaded to the Stanford Drive folder `babyview-babar-check` on 2026-11-30 as eight zips and the
+`coding_sheet_batch3` sheet.
 
 - **Frame:** tokens labelled KCHI, of CDI checklist verbs, at 22+ months, from the multi-child
   homes: 8,762 tokens from 8 of the 12 children (the other 4 have none at these ages); 239
