@@ -572,6 +572,94 @@ with still-unticked verbs the adults say equally often (same log2 bin)?
   listening stratum of child-labelled tokens of unticked verbs at 22+ months is the direct
   test; the current listening sheet has no such stratum.
 
+### Aim 1 refit: homes with and without another child (`22_aim1_siblings.py`, `23_sibling_flag.py`, 2026-11-30)
+
+*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** Another child in the home roughly doubles the false child-labelled verb
+rate under 12 months. With the null refitted on single-child homes, the rate there is flat
+to 12 months, about 20% higher at 12–18 months, and climbs from 22 months. Verbs the parent
+has not ticked still come in at twice the infant rate at 22+ months in single-child homes,
+so siblings do not explain that excess.
+
+**Splitting the homes.** The VTC rerun's other-child share of all child speech, per child,
+is bimodal: 11 children at 0.04 or less, 12 at 0.13 or more (median 0.37). The split matches
+the listening codes. In the 12 multi-child homes the coder gave 43% of child-labelled clips
+under 14 months to another child (29 of 67) and 16% at 26+ months (8 of 51). In the single-child
+homes it was 1 of 23 and 1 of 88. There is no sibling field in the demographics file, so the
+split rests on the classifier.
+
+**Under 12 months** (child-labelled verb tokens, bootstrap over children):
+
+| homes | children | per hour of child-labelled speech | per 1,000 adult verb tokens |
+|---|---|---|---|
+| single-child | 8 | 247 [205, 291] | 61 [32, 96] |
+| multi-child | 9 | 462 [376, 543] | 119 [82, 179] |
+
+**Refitted model** (K = λ · adult verb tokens + μ · hours of child-labelled speech, fitted
+under 12 months): single-child homes λ = 0.0058, μ = 223 per hour; multi-child homes
+λ = 0.0142, μ = 406; all homes, as before, λ = 0.0085, μ = 298. A third term for hours of
+other-child speech, fitted on all homes, gives λ = 0.0020, μ = 252, and 210 per other-child
+hour.
+
+Observed / expected, each group against its own fit:
+
+| age (months) | single-child homes | children | multi-child homes | children |
+|---|---|---|---|---|
+| <10 | 0.99 [0.86, 1.07] | 7 | 0.91 [0.65, 1.23] | 6 |
+| 10–12 | 1.00 [0.72, 1.19] | 7 | 1.04 [0.89, 1.21] | 9 |
+| 12–14 | 1.19 [1.00, 1.28] | 10 | 1.11 [0.99, 1.16] | 12 |
+| 14–18 | 1.23 [1.16, 1.32] | 10 | 1.11 [0.96, 1.24] | 12 |
+| 18–22 | 1.39 [1.19, 1.58] | 10 | 1.08 [0.91, 1.29] | 12 |
+| 22–26 | 1.85 [1.54, 2.16] | 8 | 1.57 [1.07, 1.75] | 7 |
+| 26–30 | 2.73 [2.15, 3.10] | 8 | 1.75 [1.23, 2.07] | 6 |
+| 30+ | 3.14 [2.69, 3.78] | 7 | 1.88 [1.48, 2.24] | 5 |
+
+- **The pooled fit was wrong for both groups.** Against it, single-child homes sat at 0.74
+  under 12 months and multi-child homes at 1.27–1.45.
+- **Single-child homes rise more steeply.** Their false-token floor is lower, so real
+  production shows sooner.
+
+**CDI verbs, single-child homes, single-child fit** (0.0041 per adult token + 87 per hour of
+child-labelled speech), observed / expected by CDI age:
+
+| CDI age | unticked | ticked | children |
+|---|---|---|---|
+| <14 | 1.23 [1.10, 1.29] | – | 8 |
+| 14–18 | 1.40 [1.26, 1.56] | 2.17 [1.82, 2.54] | 10 / 5 |
+| 18–22 | 1.42 [1.19, 1.62] | 2.60 [2.00, 3.29] | 9 / 8 |
+| 22–26 | 1.98 [1.74, 2.35] | 3.42 [2.57, 3.81] | 5 |
+| 26+ | 2.20 [1.83, 2.88] | 3.90 [3.31, 4.33] | 7 |
+
+- **Unticked verbs at 22+ months run at about twice the infant rate** with no other child
+  in the home. Two readings remain: real productions the parent did not tick, or the ASR
+  writing verbs over the child's other real words (which infants do not have). Batch 2 of
+  the listening check separates them.
+- **In multi-child homes** unticked verbs run at 2.3–3.8 times the single-child infant rate
+  at every age, as expected if a sibling's verbs are counted.
+
+**Can the classifier flag the other-child tokens?** (`23_sibling_flag.py`; coded clips in
+multi-child homes, strata A to E.) Other-child speech in the VTC rerun overlapping the token:
+
+| age | clips | other child, all clips | kept by "no other-child speech at the token" | other child among kept | target-child words kept |
+|---|---|---|---|---|---|
+| <14 mo | 67 | 29 (43%) | 49 (73%) | 17 (35%) | 9 of 13 |
+| 26+ mo | 51 | 8 (16%) | 39 (76%) | 2 (5%) | 26 of 30 |
+
+- **At 26+ months the flag helps** (AUC 0.83): it drops a quarter of the clips and leaves 5%
+  other child. This rests on 8 other-child clips, and most strata were already selected on
+  the rerun calling the token the key child.
+- **Under 14 months it does not** (AUC 0.62): when the wearer is not talking, the classifier
+  calls the sibling the key child.
+- **Wider windows cost too much:** requiring no other-child speech within 60 s keeps 14% of
+  clips.
+
+**What this suggests.** Treat the 11 single-child homes as needing no speaker check. In the
+12 multi-child homes, a second annotation round that judges only "target child or another
+child" would purify the tokens; at the ages that matter the starting error is about 16%, and
+the classifier flag can cut the work. For the Tolerance Principle the unit is the verb type,
+so a few confirmed tokens per child and verb are enough.
+
 ### Aim 2: can BabAR's frame scores find regularised forms? (`14_kws_score.py`, `15_kws_summary.py`)
 
 **Bottom line.** Not with this search. Regularised forms like "goed" are found no more often
