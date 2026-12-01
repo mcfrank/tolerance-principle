@@ -739,3 +739,56 @@ they overlap the rerun's.
 **What this means.** The pre-stated signal test fails. Before any more search design, the
 useful check is whether BabAR can hear the ending at all: take tokens the ASR transcribed as
 a regular past and as the bare stem, and see whether the frame scores separate them.
+
+## Audit of all child-labelled speech: sampling frame (`25_audit_frame.py`, `AUDIT.md`, 2026-12-01)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** The mission widened from verbs to all child-labelled speech. `AUDIT.md`
+proposes two human-coded samples (560 single-word clips for precision, 200 ten-second
+windows for recall). Nothing has been sampled yet; this section logs the frame counts the
+design rests on.
+
+**Frame.** 23 children, 12,374 recordings, 6,787,470 alphabetic ASR words. By transcript
+label: female adult 3,795,910; unknown 916,170; key child 897,435; male adult 867,232; other
+child 310,723.
+
+**Key-child words by age and home.**
+
+| Age (months) | Single-child: words (children) | Multi-child: words (children) |
+|---|---|---|
+| under 12 | 23,642 (8) | 29,710 (9) |
+| 12–18 | 78,178 (10) | 176,068 (12) |
+| 18–22 | 53,221 (10) | 75,705 (12) |
+| 22–26 | 73,616 (8) | 47,245 (7) |
+| 26–30 | 92,049 (8) | 24,799 (6) |
+| 30+ | 203,370 (7) | 19,832 (5) |
+
+**What the VTC rerun hears at those words** (within 0.25 s):
+
+| Home | Other child at the word | Key child only | Adult only | No speech segment |
+|---|---|---|---|---|
+| Multi-child | 0.17–0.37, falling with age | 0.59–0.81 | 0.01–0.03 | 0.01–0.02 |
+| Single-child | 0.00–0.02 | 0.89–0.97 | 0.01–0.08 | 0.00–0.02 |
+
+**Other counts.**
+
+- **Word types:** 14,370. The top 10 types are 23% of key-child words, the top 50 are 51%,
+  the top 200 are 74%.
+- **CDI words:** 64–72% of key-child words by band, on a rough match to checklist items.
+- **Long tokens:** 5.7% of key-child words last more than 3 s.
+- **ASR word score:** median 0.47 for key-child words against 0.66 for other labels.
+- **ASR score against batch 1 codes:** AUC 0.65 at 26+ months (139 clips) and 0.54 under 14
+  months (90 clips), for "target child said this word". BabAR support gave 0.71 and 0.58 on
+  the same clips. Batch 1 was drawn in designed strata, so these are rough.
+
+**Possible misses.**
+
+- **Another label, key child in the rerun:** 613,599 words. Only 6.9% of them have no adult
+  or other-child segment at the word as well.
+- **No ASR token:** 16% of the rerun's key-child speech (53.8 of 331.1 hours), in 175,233
+  segments with a median length of 0.9 s.
+
+**Limits.** The frame script's private tables (`p2/audit_frame.csv.gz`,
+`p2/audit_untranscribed.csv.gz`) stay on ccn2. The CDI match is by lowercase word form and
+ignores multi-word items.
