@@ -803,9 +803,11 @@ ignores multi-word items.
    reproduces its numbers with the two column names reversed.
 2. **The 2024 pipeline's key-child labels were right 44% of the time at 18 months or less
    and 63% above.** Most errors were adults.
-3. **These labels cannot settle how precise the 2026.1 labels are.** On the same snippets
-   2026.1 looks no more precise than 2024 and labels far fewer utterances as the key child,
-   but the reference is too coarse to score single words.
+3. **With the coders' text, 2026.1 looks no better than 2024.** Under 18 months almost no
+   word labelled as the key child is one the coders heard from that child (0.02). Above 18
+   months it is about 0.4 in both pipelines, from only 5 to 7 children.
+4. **Adults are the largest error at both ages,** which batch 1 could not see because its
+   strata required a child voice.
 
 **Source.** The paper (arXiv 2406.10447) had two coders label the speaker of each ASR
 utterance in 30 s snippets, in two rounds kept in the lab Drive:
@@ -884,6 +886,80 @@ utterance span holding its midpoint; an utterance takes the majority label of it
   child-labelled verb tokens; this reference suggests 11–42%. The two differ in unit, filter,
   children and word class, so neither is yet an estimate for all child speech.
 
-**Limits.** Round 2 could not be matched to recordings from label columns alone. The
-coders' "none" label is not defined in the sheet. Scoring content (did the child say the
-word the ASR wrote) needs the text columns on ccn2.
+**Limits.** The coders' "none" label is not defined in the sheet.
+
+### Content: did the key child say the word? (`27_gold_content.py`, `gold_io.py`)
+
+**Method.** Mike put the Drive exports on ccn2, so the text columns could be scored there
+without being read into an AI session. Coders wrote `[babble]`, `[cry]` and the like for child
+sounds that are not words. Every ASR word in a stretch the pipeline labels as the key child
+is put in one class:
+
+- **Correct:** the coder's text for a key-child utterance contains the word.
+- **Adult said it / other child said it:** the coder's text for that speaker contains it.
+- **In adult speech / in other child speech:** the word lies inside that speaker's utterance
+  but is not in its text. This is ambiguous: a misheard word, or a child sound with no row.
+- **Babble:** key child, but the coder heard no words.
+- **Wrong word:** the key child said words, but not this one.
+- **No speaker:** the coder marked none.
+
+Words match by identity, each coder word used once. A 2024 word can match only its own
+utterance. A 2026.1 word can match a coder row within 1.5 s; 0.5 s and 3 s change no share by
+more than 0.06. 2026.1 words outside every coded utterance cannot be scored and are left out.
+Round 1 only: all but 39 round 2 rows failed to match the sample list by file name.
+
+**Words labelled as the key child.**
+
+| Age | Pipeline | Words (children) | Correct | Adult said it | In adult speech | Other child (said / in) | No speaker | Babble | Wrong word |
+|---|---|---|---|---|---|---|---|---|---|
+| 18 months or less | 2024 | 971 (23) | 0.10 [0.06, 0.15] | 0.40 | 0.15 | 0.04 / 0.03 | 0.05 | 0.20 | 0.03 |
+| | 2026.1 | 210 (22) | 0.02 [0.00, 0.05] | 0.33 | 0.28 | 0.13 / 0.09 | 0.02 | 0.09 | 0.04 |
+| Over 18 months | 2024 | 357 (7) | 0.37 [0.11, 0.44] | 0.22 | 0.08 | 0.02 / 0.00 | 0.07 | 0.10 | 0.15 |
+| | 2026.1 | 160 (5) | 0.39 [0.00, 0.47] | 0.24 | 0.07 | 0.02 / 0.00 | 0.04 | 0.04 | 0.20 |
+
+The 2024 rows use all snippets; restricted to the snippets that are in 2026.1 they change by
+0.02 at most. 2026.1 has 126 and 41 more key-child words in these snippets that lie outside
+every coded utterance. In total it labels 537 words as the key child where the 2024 pipeline
+labelled 1,070.
+
+**Words the coders heard from the key child.**
+
+| Age | Coder words | Pipeline | Transcribed, labelled key child | Transcribed, other label | Not transcribed |
+|---|---|---|---|---|---|
+| 18 months or less | 106 | 2024 | 0.71 | 0.18 | 0.11 |
+| | | 2026.1 | 0.05 | 0.32 | 0.63 |
+| Over 18 months | 180 | 2024 | 0.56 | 0.15 | 0.29 |
+| | | 2026.1 | 0.35 | 0.08 | 0.57 |
+
+**Checks.**
+
+- **Adult words agree.** Of 4,322 scorable words 2026.1 labels as adult, 83% are in the
+  coder's text for an adult and 1% in the text for the key child. So the two transcripts line
+  up in time and the matching works.
+- **The earlier snippet match was right.** The time-and-order match used before the text
+  arrived picked the right snippet for all 1,825 rows it kept.
+- **Half of the coders' key-child utterances have no words.** 139 of 285; 63% at 18 months or
+  less and 21% above.
+
+**Reading.**
+
+- **Under 18 months the child labels are almost all false in both pipelines.** That supports
+  treating infant recordings as a measure of the false-token rate.
+- **Above 18 months about 0.4 of labelled words are right, but this is not an estimate we can
+  use.** It rests on 5 to 7 children, mostly aged 18 to 24 months; the interval for 2026.1
+  runs from 0.00 to 0.47.
+- **Adult speech is the main error.** About a quarter of key-child words above 18 months are
+  words the coders transcribed from an adult. Batch 1 found 2–8% because strata A to D
+  required a child voice in the classifier rerun; it never measured unfiltered labels.
+- **2026.1 writes fewer words over babble** (0.04–0.09 against 0.10–0.20), and labels half as
+  many words as the key child.
+
+**Limits.**
+
+- **Exact-word matching.** A spelling variant ("doggy" for "doggie") counts as a wrong word
+  and as not transcribed. So "correct" and 2026.1's recall are lower bounds.
+- **The reference leans towards the 2024 ASR.** Coders corrected its output, so its recall is
+  flattered and 2026.1's is not.
+- **Chance matches.** A child who says a word an adult said within 1.5 s can be counted as
+  "adult said it".
+- **Speech with no row.** Coders saw only what the 2024 ASR transcribed.
