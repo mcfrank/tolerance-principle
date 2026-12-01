@@ -232,6 +232,31 @@ and the `coding_sheet_batch2` sheet.
 
 `key.csv` holds stratum, verb, CDI status and window counts, and stays out of coders' view.
 
+### Listening batch 3: which child? (`24_listening_speaker.py`, 2026-11-30)
+
+*This subsection drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+It was drawn after the batch 1 codes and the sibling refit (below) showed that another
+child's speech is the main speaker error in about half the homes. It measures how often a
+child-labelled verb token is another child at the ages that matter, and whether the VTC rerun
+can flag those tokens. There are 120 clips in `listening/batch3/` on ccn2 (private), not yet
+on Drive.
+
+- **Frame:** tokens labelled KCHI, of CDI checklist verbs, at 22+ months, from the multi-child
+  homes: 8,762 tokens from 8 of the 12 children (the other 4 have none at these ages); 239
+  tokens longer than 3 s and tokens used in batches 1 and 2 were left out.
+- **Flag:** other-child speech in the VTC rerun overlapping the token (±0.25 s). 21% of the
+  frame is flagged (5% to 32% by child). The rerun also has the key child at the token for
+  41% of flagged tokens and 96% of unflagged ones.
+- **Sample:** 60 flagged and 60 unflagged, 7 children and 26 verbs in each, at most 12 clips
+  per child and stratum, median age 27 months. 31 clips are marked for double coding.
+- **Clips:** ±5 s of context (median 10.3 s), so a coder can compare voices.
+- **Task:** speaker in the target window, with a new `CHILD_UNSURE` code, and whether another
+  child is audible anywhere in the clip. Instructions are in `CODING.md`.
+- **Estimate:** the other-child rate in the frame is 0.21 × (rate in flagged) + 0.79 × (rate
+  in unflagged). With 60 clips per stratum, each rate has a 95% interval of about ±12 points
+  at worst, and the unflagged rate, expected near 5%, about ±6.
+
 ### Gemini as a listener: pilot on the 349 clips (`19_gemini_rater.py`, `20_gemini_summary.py`, `run_gemini.sh`, 2026-11-29)
 
 *This subsection drafted with Claude Fable 5.2; not yet reviewed by a human. It was written

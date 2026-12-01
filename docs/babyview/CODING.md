@@ -58,3 +58,33 @@ as above, with the same columns. On ccn2 it is in
 are in two zips in the same folder (`batch2_clips_part1of2`, `batch2_clips_part2of2`) and the
 sheet is the `coding_sheet_batch2` Google Sheet. Every target word in this batch is a verb, from children of about 20 months and older.
 Expect about 45 minutes; 27 rows are marked for double coding.
+
+## Batch 3: which child is speaking? (added 2026-11-30)
+
+*This section drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+A third set of 120 clips, `s001.wav` to `s120.wav`, with its own sheet. These clips are
+longer, about 10 s: the target word with 5 s of context on each side, so that you can compare
+voices. The task is shorter than before. There are only two things to code per row.
+
+1. **`speaker`**: who is talking during the target window (`target_start_s` to
+   `target_end_s`)? Use the same codes as above (`CHI`, `OTHER_CHILD`, `ADULT_F`, `ADULT_M`,
+   `OVERLAP_CHI_ADULT`, `MEDIA`, `NONE`, `UNCLEAR`), plus two new ones:
+   - `OVERLAP_CHI_OTHER_CHILD` the target child and another child at the same time
+   - `CHILD_UNSURE` a child is talking, but you can't tell whether it is the target child.
+     Use this freely. Don't guess between `CHI` and `OTHER_CHILD`.
+2. **`other_child_in_clip`**: can you hear a child other than the target child anywhere in
+   the clip? `YES`, `NO` or `UNSURE`.
+
+`asr_word` is there only to help you find the moment. It may be wrong, and you don't need to
+judge it. There are no `speech_type`, `word_match` or `irregular_form` columns.
+
+**Telling the children apart.** The target child wears the camera, so their voice is usually
+the closest and loudest, and you may hear their breathing or clothing noise with it. Listen
+to the whole clip and compare the voices before deciding. The children in this batch are
+about two years old or older; a clearly older-sounding child is probably a sibling.
+
+Put your initials in **`coder`**. 31 rows have `double_code = TRUE`. Expect 30–40 minutes.
+
+On ccn2 the batch is in `/data2/mcfrank/tp_babyview/listening/batch3/` (`clips/`,
+`sheet.csv`). The same data rules apply.
