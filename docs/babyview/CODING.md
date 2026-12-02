@@ -105,3 +105,12 @@ The speaker codes and data rules are the same as before.
 `batch4_windows_part01of03` to `part03of03`), which unzip to `clips/` and `windows/`. The
 sheets are `coding_sheet_batch4` and `coding_sheet_batch4_windows`. On ccn2 the same clips are
 WAV files in `listening/batch4/`.
+
+## Second coder (added 2026-12-02)
+
+*This section drafted with Claude Opus 5.5; not yet reviewed by a human.*
+
+The second coder works in the `second_coder_sheet` Google Sheet, which holds only the rows
+marked for double coding: tabs `batch1` (51 rows), `batch2` (27), `batch4_clips` (75) and
+`batch4_windows` (8). Follow the instructions above for each batch. Don't look at the first
+coder's sheets.
