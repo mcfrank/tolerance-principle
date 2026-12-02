@@ -966,6 +966,10 @@ labelled 1,070.
 
 ### Gemini 4 Argon on the same snippets (`28_gold_items.py`, `29_gold_argon.py`, `30_gold_argon_score.py`, `run_gold_argon.sh`, 2026-12-01)
 
+**Correction (2026-12-02).** The over-18-month rows below are close to a single child: one
+child supplies 81% of the coders' key-child words and 57 of the 61 true tokens. See "How much
+rests on one child" at the end of this file before using them.
+
 **Bottom line.** Argon helps above 18 months in both roles, and helps almost nothing below.
 
 - **As a blind transcriber** it gets 0.54 of its key-child words right above 18 months,
@@ -1123,3 +1127,42 @@ Unticked minus ticked is −0.17 [−0.37, 0.01], children resampled.
 
 **Limits.** Verbs on the CDI checklist only, and only verbs with a child-labelled token. One
 coder. The age bands hold 25 to 43 clips each.
+
+## How much rests on one child, and what the F scores mean (`32_child_variation.py`, 2026-12-02)
+
+*Drafted with Claude Opus 5.5; not yet reviewed by a human.*
+
+**Bottom line.** The paper snippets cannot rank systems above 18 months, because nearly all
+the evidence is one child. Listening batch 2 (14 children) is the better evidence, and there
+Argon as a judge beats accepting every token at each age.
+
+**Over 18 months, paper snippets** (6 children; one has 81% of the 180 coder key-child words).
+
+| System | P | R | F1 | F1, children resampled | F1, leaving one child out |
+|---|---|---|---|---|---|
+| 2026.1 | 0.39 | 0.35 | 0.37 | 0.00–0.44 | 0.11–0.42 |
+| Argon transcriber, plain | 0.54 | 0.52 | 0.53 | 0.00–0.60 | 0.22–0.59 |
+| Argon transcriber, informed | 0.40 | 0.38 | 0.39 | 0.18–0.43 | 0.22–0.42 |
+
+Argon filters on 2026.1's words: judge F1 0.70–0.75 over four set-ups (accepting every token
+gives 0.56), and end-to-end F1 0.37–0.40 (no filter: 0.36). 57 of the 61 true tokens are from
+one child.
+
+**Listening batch 2, Argon as judge** (100 clips, 14 children, largest has 12%).
+
+| Age | Clips (children) | True | P | R | F1 | F1, accept all |
+|---|---|---|---|---|---|---|
+| 22–26 | 43 (10) | 0.35 | 0.64 | 0.93 | 0.76 | 0.52 |
+| 26–30 | 29 (10) | 0.48 | 0.75 | 0.86 | 0.80 | 0.65 |
+| 30+ | 25 (8) | 0.80 | 0.95 | 1.00 | 0.98 | 0.89 |
+| All | 100 (14) | 0.50 | 0.78 [0.70, 0.85] | 0.92 | 0.84 [0.78, 0.89] | 0.67 |
+
+R here is recall among words already labelled as the child, not of everything the child said.
+One coder, CDI verbs only, at most 2 clips per child and verb.
+
+**Under 18 months.** Real words are rare and concentrated: coders heard 40 words from 14
+children under 12 months (3 children have 95%; 10 have none) and 66 words from 16 children at
+12–18 months (3 children have 88%; 10 have none). Each child was sampled for a few 30 s
+snippets, so a zero does not show that a child says nothing. CDI words produced at 12–15
+months: median 7, quartiles 2 and 12, max 34; at 15–18 months: median 18, quartiles 7 and 25,
+max 120.
