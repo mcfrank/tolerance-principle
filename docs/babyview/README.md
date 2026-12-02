@@ -1171,8 +1171,8 @@ max 120.
 
 *Drafted with Claude Opus 5.5; not yet reviewed by a human.*
 
-**Bottom line.** 377 clips and 40 windows are ready on ccn2 in `listening/batch4`, not uploaded
-and not coded. Batch 3 was never coded; its nine files are in the Drive trash and its section is
+**Bottom line.** 377 clips and 40 windows are drawn and were uploaded to the Stanford Drive
+folder on 2026-12-02 as FLAC (20 zips, 78 MB, checked to decode identically). Not coded yet. Batch 3 was never coded; its nine files are in the Drive trash and its section is
 out of the instructions doc.
 
 | Part | Clips | Children |
@@ -1188,5 +1188,4 @@ out of the instructions doc.
 23%). In the random 18+ clips it accepts 32%, 38%, 45% and 55% from the youngest band up.
 These are Argon's answers, not checked against a coder yet.
 
-**Audio size:** 146 MB for clips and windows together, against 40 MB for batch 3, because clips
-now carry 5 s either side.
+**Audio size:** 146 MB as WAV, 78 MB as FLAC.

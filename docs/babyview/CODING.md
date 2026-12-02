@@ -100,3 +100,8 @@ Each file is a 10 s window with 3 s of context on each side. `window_start_s` an
 3. **`other_child_in_clip`**: `YES`, `NO` or `UNSURE`.
 
 The speaker codes and data rules are the same as before.
+
+**On Drive:** FLAC sound files in 20 zips (`batch4_clips_part01of17` to `part17of17`,
+`batch4_windows_part01of03` to `part03of03`), which unzip to `clips/` and `windows/`. The
+sheets are `coding_sheet_batch4` and `coding_sheet_batch4_windows`. On ccn2 the same clips are
+WAV files in `listening/batch4/`.
