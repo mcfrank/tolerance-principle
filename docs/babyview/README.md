@@ -1166,3 +1166,27 @@ children under 12 months (3 children have 95%; 10 have none) and 66 words from 1
 snippets, so a zero does not show that a child says nothing. CDI words produced at 12–15
 months: median 7, quartiles 2 and 12, max 34; at 15–18 months: median 18, quartiles 7 and 25,
 max 120.
+
+## Batch 4 drawn (`33_batch4_pool.py`, `34_batch4_draw.py`, plan in `AUDIT.md`, 2026-12-02)
+
+*Drafted with Claude Opus 5.5; not yet reviewed by a human.*
+
+**Bottom line.** 377 clips and 40 windows are ready on ccn2 in `listening/batch4`, not uploaded
+and not coded. Batch 3 was never coded; its nine files are in the Drive trash and its section is
+out of the instructions doc.
+
+| Part | Clips | Children |
+|---|---|---|
+| Main, 18–22 / 22–26 / 26–30 / 30+ months | 60 each, 240 in all | 22 / 15 / 14 / 12 |
+| 12–18 months, Argon-accepted | 137 | 22 (up to 7 each; 16 children have all 7) |
+| Windows, 18+ months | 40 (8 with child speech, 2 without, per band) | up to 2 per child per band |
+
+75 clips and 8 windows are double-coded. Six windows have no listed words, as they should.
+
+**Argon.** 2,440 calls with no errors; 2.36 million tokens in and 0.17 million out. It accepts
+15% of the 2,200 random words at 12–18 months, from 1% to 38% by child (quartiles 6%, 14%,
+23%). In the random 18+ clips it accepts 32%, 38%, 45% and 55% from the youngest band up.
+These are Argon's answers, not checked against a coder yet.
+
+**Audio size:** 146 MB for clips and windows together, against 40 MB for batch 3, because clips
+now carry 5 s either side.

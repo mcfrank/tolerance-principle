@@ -59,34 +59,44 @@ are in two zips in the same folder (`batch2_clips_part1of2`, `batch2_clips_part2
 sheet is the `coding_sheet_batch2` Google Sheet. Every target word in this batch is a verb, from children of about 20 months and older.
 Expect about 45 minutes; 27 rows are marked for double coding.
 
-## Batch 3: which child is speaking? (added 2026-11-30)
+## Batch 3 was withdrawn (2026-12-02)
 
-*This section drafted with Claude Fable 5.2; not yet reviewed by a human.*
+Batch 3 (which child is speaking) was never coded. Batch 4 covers the same question.
 
-A third set of 120 clips, `s001.wav` to `s120.wav`, with its own sheet. These clips are
-longer, about 10 s: the target word with 5 s of context on each side, so that you can compare
-voices. The task is shorter than before. There are only two things to code per row.
+## Batch 4: is it the child, and is it the word? (added 2026-12-02)
 
-1. **`speaker`**: who is talking during the target window (`target_start_s` to
-   `target_end_s`)? Use the same codes as above (`CHI`, `OTHER_CHILD`, `ADULT_F`, `ADULT_M`,
-   `OVERLAP_CHI_ADULT`, `MEDIA`, `NONE`, `UNCLEAR`), plus two new ones:
-   - `OVERLAP_CHI_OTHER_CHILD` the target child and another child at the same time
-   - `CHILD_UNSURE` a child is talking, but you can't tell whether it is the target child.
-     Use this freely. Don't guess between `CHI` and `OTHER_CHILD`.
-2. **`other_child_in_clip`**: can you hear a child other than the target child anywhere in
-   the clip? `YES`, `NO` or `UNSURE`.
+*This section drafted with Claude Opus 5.5; not yet reviewed by a human.*
 
-`asr_word` is there only to help you find the moment. It may be wrong, and you don't need to
-judge it. There are no `speech_type`, `word_match` or `irregular_form` columns.
+There are two sheets.
 
-**Telling the children apart.** The target child wears the camera, so their voice is usually
-the closest and loudest, and you may hear their breathing or clothing noise with it. Listen
-to the whole clip and compare the voices before deciding. The children in this batch are
-about two years old or older; a clearly older-sounding child is probably a sibling.
+### Sheet 1: clips (`x001.wav` onwards)
 
-Put your initials in **`coder`**. 31 rows have `double_code = TRUE`. Expect 30–40 minutes.
+Each clip is one word, with 5 s of context on each side. Judge only the target window
+(`target_start_s` to `target_end_s`); use the rest to compare voices.
 
-On ccn2 the batch is in `/data2/mcfrank/tp_babyview/listening/batch3/` (`clips/`,
-`sheet.csv`). On Drive the clips are in eight zips in the same folder
-(`batch3_clips_part1of8` to `batch3_clips_part8of8`) and the sheet is the
-`coding_sheet_batch3` Google Sheet. The same data rules apply.
+1. **`speaker`**: who is talking during the target window? `CHI`, `OTHER_CHILD`, `ADULT_F`,
+   `ADULT_M`, `OVERLAP_CHI_ADULT`, `OVERLAP_CHI_OTHER_CHILD`, `MEDIA`, `NONE`, `UNCLEAR`, or
+   `CHILD_UNSURE` (a child, but you can't tell which). Use `CHILD_UNSURE` freely. Don't guess.
+2. **`speech_type`** (only if the target child is talking): `WORD`, `BABBLE`, `VOCAL` or
+   `UNCLEAR`. Code steps 1 and 2 **before** you look at `asr_word`.
+3. **`word_match`**: now read `asr_word`. `MATCH` (that word was said), `PARTIAL` (close, for
+   example "dat" for "that"), `NO_MATCH`, or `UNCLEAR`. Judge whoever spoke.
+4. **`other_child_in_clip`**: can you hear another child anywhere in the clip? `YES`, `NO` or
+   `UNSURE`.
+
+Put your initials in `coder`. Rows with `double_code = TRUE` also go to the second coder, in a
+separate copy of the sheet.
+
+### Sheet 2: windows (`w001.wav` onwards)
+
+Each file is a 10 s window with 3 s of context on each side. `window_start_s` and
+`window_end_s` mark the window. `asr_words` lists the words the transcript has in it, numbered
+(for example `1:go 2:mama`).
+
+1. **`chi_words`**: the numbers of the listed words that the **target child** said, separated
+   by commas. Leave blank if none.
+2. **`chi_missing`**: how many more words the target child said in the window that are not
+   listed. Count a repeated word each time. Count only real words, not babble.
+3. **`other_child_in_clip`**: `YES`, `NO` or `UNSURE`.
+
+The speaker codes and data rules are the same as before.
