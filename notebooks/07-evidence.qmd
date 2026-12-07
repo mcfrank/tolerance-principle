@@ -33,21 +33,27 @@ Classes in experiments are small, because participants must learn every item in 
 | @schuler2016 | children 5–8 | 9 | 4 | 44% | 4.1 | productive | regular marker on 92% of new nouns |
 | @schuler2016 | children 5–8 | 9 | 6 | 67% | 4.1 | not | 17% |
 | @schuler2016 | adults | 9 | 4 and 6 | 44%, 67% | 4.1 | productive, not | 65% and 52%: matches token frequency in both |
+| @schuler2017, Exp. 2 | children 5–8 | 9 | 4, interleaved by frequency | 44% | 4.1 | productive | 43% on average: 4 of 13 children at 100% |
+| @schuler2017, Exp. 2 | children 5–8 | 9 | 6, interleaved by frequency | 67% | 4.1 | not | 6% |
+| @schuler2017, Exp. 3 | children 5–7 | 16 | 6 | 38% | 5.8 | not | 40% on average: 5 of 10 children no rule, 2 at 100%, 3 in between |
 | @hernandez2019 | children 4–6 | 9 | 4, sharing one form | 44% | 4.1 | productive | not categorical |
 | @shi2023 | infants 14 mo | 16 | 5 | 31% | 5.8 | productive | generalized (weak evidence) |
 | @shi2023 | infants 14 mo | 16 | 6 | 38% | 5.8 | not | no generalization (a null result) |
 | @koulaguina2019 | infants 14 mo | 10 | 2 | 20% | 4.3 | productive | generalized |
 | @koulaguina2019 | infants 14 mo | 16 | 8 | 50% | 5.8 | not | no generalization |
 | @jarosz2025 | adults | 24 | 6, 9, 12 | 25–50% | 7.6 | step at 7.6 | graded, no step |
+| @schuler2017, Exp. 4 | adults | 36 | 4, 10, 12, 18 | 11–50% | 10.0 | step at 10 | 64–79% in every condition |
+| @schuler2017, Exp. 5 | adults, timed | 9 | 4 and 6 | 44%, 67% | 4.1 | productive, not | 97% and 85%: regularize in both |
 
-: Experimental tests. The @koulaguina2019 rows are as reported by @shi2023, not read directly. {#tbl-experiments}
+: Experimental tests. The first three rows of @schuler2016 are Experiment 1 of @schuler2017. The @koulaguina2019 rows are as reported by @shi2023, not read directly. {#tbl-experiments}
 
 ```{python}
 #| label: fig-plane
-#| fig-cap: "Tests of the principle placed by class size and proportion of exceptions. Filled markers: the rule was found productive; open markers: not; crosses: a graded or mixed result. The solid line is 1/ln N; the shaded band is a fixed cutoff between 30% and 45%. Values entered by hand from the sources as summarized in notes/tp_evidence.md."
+#| fig-cap: "Tests of the principle placed by class size and proportion of exceptions. Filled markers: the rule was found productive; open markers: not; crosses: a graded or mixed result. The solid line is 1/ln N; the shaded band is a fixed cutoff between 30% and 45%. Values entered by hand from the sources as summarized in notes/tp_evidence.md, and from Schuler (2017)."
 pts = [  # label, N, share, outcome (1 productive, 0 not, 0.5 graded), kind
     ("Schuler", 9, 4/9, 1, "child"), ("Schuler", 9, 6/9, 0, "child"),
-    ("Hernandez", 9.8, 4/9, 0.5, "child"),
+    ("Hernandez", 9.8, 4/9, 0.5, "child"), ("Schuler Exp. 2", 8.3, 4/9, 0.5, "child"), ("Schuler Exp. 3", 15.2, 6/16, 0.5, "child"),
+    ("Schuler (adults)", 36, 4/36, 0.5, "adult"), ("Schuler (adults)", 36, 10/36, 0.5, "adult"), ("Schuler (adults)", 36, 12/36, 0.5, "adult"), ("Schuler (adults)", 36, 18/36, 0.5, "adult"),
     ("Shi & Emond", 16, 5/16, 1, "child"), ("Shi & Emond", 16, 6/16, 0, "child"),
     ("Koulaguina & Shi", 10.6, 0.20, 1, "child"), ("Koulaguina & Shi", 17, 0.50, 0, "child"),
     ("Jarosz (adults)", 24, 0.25, 0.5, "adult"), ("Jarosz (adults)", 24, 0.375, 0.5, "adult"), ("Jarosz (adults)", 24, 0.50, 0.5, "adult"),
@@ -83,14 +89,16 @@ ax.set_xlabel("N"); ax.set_ylabel("proportion of exceptions");
 What the experiments establish:
 
 - **Children decide by types and nearly categorically.** In @schuler2016 the regular marker was the most frequent form, by tokens and as a single form, in both conditions. Children used it freely in one and hardly at all in the other. This rules out accounts based on token frequency or on the most common form.
-- **Adults do not.** They match frequencies, with no step [@schuler2016; @jarosz2025]. The principle is usually taken as a claim about child learners, so this limits its scope more than it refutes it.
-- **No experiment separates $N/\ln N$ from a majority rule over types.** With 5 of 9 regular against 3 of 9, any cutoff between 44% and 67% exceptions predicts the result of @schuler2016. The design used 4 and 6 exceptions; 5 was not tested.
+- **Adults do not.** They match frequencies, with no step, at $N = 9$, 24 and 36 [@schuler2016; @schuler2017; @jarosz2025]. Under time pressure they regularize in both conditions [@schuler2017]. The principle is usually taken as a claim about child learners, so this limits its scope more than it refutes it.
+- **The first experiment does not separate $N/\ln N$ from a majority rule over types.** With 5 of 9 regular against 3 of 9, any cutoff between 44% and 67% exceptions predicts the result of @schuler2016. The design used 4 and 6 exceptions; 5 was not tested.
+- **One experiment was designed to separate them, and its result is mixed.** In Experiment 3 of @schuler2017, 10 of 16 nouns were regular: a majority, but with 6 exceptions against a threshold of 5.8. Ten children used the regular form on 40% of trials on average, reliably below 100% and not reliably above chance. Five formed no rule, two used the rule every time, and three were in between. Half of the children did not score above chance on a test of the trained nouns, so the lexicon they had learned is unknown.
+- **Where the regular items sit in the frequency ranking matters to the group result.** In Experiment 2 of @schuler2017 the type counts were as in Experiment 1, but regular and exceptional nouns alternated down the frequency ranking instead of the regulars being the most frequent. Use of the regular form with 4 exceptions of 9 fell from 92% to 43%. Individual children were still nearly all categorical: most formed no rule. Schuler attributes this to children not learning every noun. Recomputing the threshold from the nouns each child had learned (6 to 8 of them) predicts 8 of 9 children. A majority rule over the learned nouns makes the same prediction for each of those nine children, so this reanalysis does not separate the two either.
 - **One result depends on the kind of exception.** When the four exceptions shared a single form, 5 regular and 4 exceptional items did not give categorical productivity [@hernandez2019].
 - **Child experiments stop at $N = 16$.** In the range tested, $N/\ln N$ tolerates 46% down to 36%, which is where it is hardest to tell from a fixed cutoff.
 
 ## The one cross-study constraint
 
-Taken together, @schuler2016 and @shi2023 say that 4 exceptions of 9 (44%) were tolerated and 6 of 16 (38%) were not. No single fixed proportion fits both. This is the strongest evidence that the threshold depends on $N$.
+Taken together, @schuler2016 and @shi2023 say that 4 exceptions of 9 (44%) were tolerated and 6 of 16 (38%) were not. No single fixed proportion fits both. Experiment 3 of @schuler2017 tests the same 6 of 16 in the same paradigm and age group as the 4 of 9, and points the same way, though weakly: most children did not form a rule, and two did. This is the strongest evidence that the threshold depends on $N$.
 
 ```{python}
 #| label: tbl-two-studies
@@ -114,7 +122,7 @@ t
 - **The named-list family of @sec-mdl cannot fit both.** It needs $c > 1.76$ to allow 4 of 9 and $c < 1.66$ to reject 6 of 16, because it declines more slowly than $N/\ln N$.
 - **A square-root law fits both** and fails at large $N$: it would allow about 44 exceptions among 1,000 verbs, fewer than English has.
 
-The comparison has serious weaknesses. The two studies differ in laboratory, age (5 to 8 years against 14 months), task (production against looking time) and kind of exception. The infant result at 6 of 16 is a failure to find generalization, and the contrast between the infant conditions is statistically weak. Either $N/\ln N$ is remarkably accurate in this range, or the comparison is not sound. Only a study within one paradigm can say which (@sec-strategies).
+The comparison has weaknesses. The infant study differs from the child studies in laboratory, age (14 months against 5 to 8 years), task (looking time against production) and kind of exception; its result at 6 of 16 is a failure to find generalization, and the contrast between its conditions is statistically weak. The child result at 6 of 16 comes from ten children, half of whom may not have learned the nouns. Either $N/\ln N$ is remarkably accurate in this range, or the comparison is not sound. Only a study within one paradigm can say which (@sec-strategies).
 
 ## Corpus analyses
 
@@ -139,7 +147,7 @@ Verdicts in the corpus literature depend on decisions that are rarely fixed in a
 |---|---|
 | Children's generalization is type-based and near-categorical | Supported in small artificial languages |
 | The threshold is stricter than majority for large classes | Supported by several corpus cases |
-| The tolerated proportion falls with $N$ | One cross-study comparison, with caveats |
+| The tolerated proportion falls with $N$ | Two small studies at $N = 16$ against $N = 9$, with caveats |
 | The form is $N/\ln N$ specifically | Not tested: no study varies $N$ at a fixed proportion |
 | The threshold predicts when a rule becomes productive in development | Contradicted in the one direct analysis, pending better estimates of $N$ |
 

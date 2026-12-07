@@ -70,7 +70,7 @@ $$
 \frac{e}{N} \;<\; \frac{N_1}{N_{\text{seen}}} .
 $$
 
-**The proportion of exceptions must be below the proportion of hapaxes.** This is close to Baayen's corpus measure of productivity [@baayen1992; @baayen2001], and it contains no logarithm: at $t=1$ the right-hand side is a constant, about 0.26.
+**The proportion of exceptions must be below the proportion of hapaxes.** This is close to Baayen's corpus measure of productivity [@baayen1992; @baayen2001], and it contains no logarithm: at $t=1$ the right-hand side is a constant, about 0.26. @braginsky_draft reach the same conclusion for Baayen's measure applied directly to simulated corpora: the tolerated proportion is roughly constant in $N$, near one half under their criterion.
 
 ### Not storing exceptions
 

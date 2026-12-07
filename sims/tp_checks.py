@@ -51,6 +51,25 @@ def exact_threshold_yang(N):
     return best
 
 
+def t_rule_cost(N, e, omega):
+    """Yang's closed form with a cost omega for applying the rule: a regular
+    token waits for all e exceptions and then pays omega more."""
+    return (e / N) * (e / harmonic(e)) + (1 - e / N) * (e + omega)
+
+
+def threshold_rule_cost(N, omega):
+    """Largest e for which the rule (with application cost omega) is no slower than listing.
+    Returns 0 if even one exception is too many."""
+    target = t_list(N)
+    best = 0
+    for e in range(1, N):
+        if t_rule_cost(N, e, omega) <= target:
+            best = e
+        elif e > best + 2:
+            break
+    return best
+
+
 def threshold_biased(N, beta, n_samp=200, e_grid=None):
     """Largest e for which the mean rule cost beats listing, when exceptions
     are drawn without replacement with weight rank^(-beta).

@@ -143,6 +143,49 @@ Three things follow.
 
 Real irregulars are concentrated among frequent items. In English child-directed speech, 29 of the 50 most frequent verbs are irregular, against about 10% of verbs overall. Applied honestly to such a lexicon, the processing model predicts much more tolerance than $N/\ln N$. The principle's empirical record is with counts of types, so whatever success it has is achieved despite the cost model, not through it.
 
+## A cost for applying the rule
+
+The model above charges nothing for applying the rule itself: once the exceptions have been ruled out, the regular form is free. @braginsky_draft ask what happens if applying the rule costs $\omega$ steps. A regular token then costs $e + \omega$, and @eq-trule becomes
+
+$$
+T_{\text{rule}}(N, e, \omega) = \frac{e}{N}\cdot\frac{e}{H_e} + \Big(1 - \frac{e}{N}\Big)(e + \omega).
+$$
+
+To leading order the threshold is shifted down by a constant:
+
+$$
+e \;\lesssim\; \frac{N}{\ln N} - \omega, \qquad\text{that is,}\qquad \frac{e}{N} \;\lesssim\; \frac{1}{\ln N} - \frac{\omega}{N}.
+$$
+
+```{python}
+#| label: fig-rule-cost
+#| fig-cap: "Tolerated proportion of exceptions when applying the rule costs omega steps. The shaded region is the range of class sizes studied by Braginsky, Levy and O'Donnell."
+NN = np.unique(np.round(np.logspace(np.log10(8), 4, 140)).astype(int))
+fig, ax = plt.subplots()
+ax.axvspan(10, 100, color="0.92", zorder=0)
+for w in (0, 1, 2, 4, 8):
+    ax.plot(NN, [tp.threshold_rule_cost(n, w) / n for n in NN], lw=1.2, label=f"omega = {w}")
+ax.plot(NN, 1 / np.log(NN), "k--", lw=1, label="1 / ln N")
+ax.set_xscale("log"); ax.set_ylim(0, 0.5)
+ax.set_xlabel("N"); ax.set_ylabel("tolerated proportion of exceptions"); ax.legend(fontsize=8);
+```
+
+```{python}
+#| label: tbl-rule-cost
+#| tbl-cap: "Tolerated proportion of exceptions for several rule costs."
+rows = [{"N": N, "1 / ln N": 1 / np.log(N), **{f"omega = {w}": tp.threshold_rule_cost(N, w) / N for w in (0, 1, 2, 4, 8)}}
+        for N in (10, 20, 40, 100, 400, 1000, 10000)]
+pd.DataFrame(rows).set_index("N").round(3)
+```
+
+Three things follow.
+
+- **A rule cost reverses the small-class prediction.** With $\omega > 0$ the tolerated proportion *rises* with $N$ for small classes, because the fixed cost of the rule is spread over more items. With $\omega = 8$ a rule over fewer than about 30 items tolerates no exceptions at all. This is the opposite of the property Yang singles out as the principle's most distinctive, that small rules tolerate proportionally more.
+- **The reversal is confined to small classes.** The curve peaks, near $N = 40$ for $\omega = 2$ and near $N = 300$ for $\omega = 8$, and then falls back onto $1/\ln N$. Over the range of 10 to 100 types studied by @braginsky_draft the curves rise, which is why they describe the model with a rule cost as behaving like a storage-and-computation model (@sec-fragment). Beyond that range it is the Tolerance Principle again.
+- **It makes the small-class experiments diagnostic of $\omega$.** At $N = 9$, a rule cost of one step reduces the tolerated number of exceptions from 4 to 2. The experiments in @sec-evidence find children tolerating 4 of 9, which fits a rule cost of zero and not much more.
+
+A rule cost is also a natural place for a resource-rational account to differ from Yang's: it introduces a trade-off between storage and computation into a model that otherwise has only search time.
+
 ## Other assumptions
 
 - **Serial rank-based search** [@murray2004] is not the standard view of lexical access, and it predicts that regular forms are slower than frequency-matched irregular ones.

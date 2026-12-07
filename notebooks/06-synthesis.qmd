@@ -17,12 +17,13 @@ import mdl as M
 |---|---|---|---|
 | Serial search, frequency-neutral exceptions | one step for every regular token | $\approx N/\ln N$ | @sec-derivation |
 | Serial search, frequent exceptions | less than one step | constant proportion, up to no limit | @sec-derivation |
+| Serial search with a cost $\omega$ for applying the rule | one step for every regular token, plus $\omega$ | $\approx N/\ln N - \omega$ | @sec-derivation |
 | Error-minimizing learner | none | none: the rule never loses | @sec-learnability |
 | Learner with asymmetric loss | $\lambda$ per unlearned exception token | $N/\lambda$ | @sec-learnability |
 | Rule competing with memory | $\approx 1/S$ per learned exception | $N \times$ proportion of hapaxes | @sec-learnability |
 | Bayesian comparison, fixed prior $\varepsilon = 1/N$ | $\ln N + \ln K$ | $N \ln K/(\ln N + \ln K)$ | @sec-bayes |
 | Bayesian comparison, learned rate | $\approx \ln(N/e) + 1 + \ln K$ | constant proportion | @sec-bayes |
-| Fragment-style storage and computation | small, shared | rule used until about 3 regulars remain | @sec-fragment |
+| Fragment-style storage and computation | small, shared | rule used until about 3 regulars remain; tolerated proportion rises with $N$ | @sec-fragment |
 | Description length, exceptions as a set | $\approx \ln(N/e) + 1 + c$ | constant proportion | @sec-mdl |
 | Description length, exceptions as a named list | $\ln N + c$ | $N c/(\ln N + c)$ | @sec-mdl |
 

@@ -34,8 +34,8 @@ Everything else must be held constant across cells: laboratory, age, task, kind 
 ### Why it is hard
 
 - **It has to be run with children.** Adults match frequencies in every study, so they cannot show the effect.
-- **Twenty-four items is a lot for a six-year-old.** @schuler2016 used 72 sentences for 9 nouns. Matching exposure per noun means about 190 sentences, probably over several sessions.
-- **What matters is the lexicon the child actually learned.** A child who fails to learn some exceptions has a smaller effective $e$ than the design intended. Each child's learned $N$ and $e$ need to be measured after training and used in the analysis.
+- **Twenty-four items is a lot for a six-year-old.** @schuler2016 used 72 sentences for 9 nouns, and @schuler2017 used 96 for 16. Matching the first of those rates means about 190 sentences, probably over several sessions.
+- **What matters is the lexicon the child actually learned.** A child who fails to learn some exceptions has a smaller effective $e$ than the design intended. Each child's learned $N$ and $e$ need to be measured after training and used in the analysis. This is not hypothetical: with 16 nouns, half of the children in Experiment 3 of @schuler2017 did not score above chance on the trained items, and in her Experiment 2 the children tested had learned 6 to 8 of 9.
 - **Sample size.** Children's responses in @schuler2016 were close to all-or-none. If 85% of children are categorical in a cell predicted productive and 15% in a cell predicted not, about 8 per cell would do. With 70% against 30%, it is about 23 per cell, so roughly 90 children.
 
 Getting clean quantitative data from young children in a task this long is a serious obstacle. That motivates the corpus route.

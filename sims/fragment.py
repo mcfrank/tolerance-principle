@@ -123,6 +123,24 @@ def threshold(N, t=1.0, frequent=False, **over):
     return last
 
 
+def threshold_predictive(N, cutoff=0.5, t=1.0, max_share=0.95, **over):
+    """Largest e at which a new stem takes the regular form with probability above
+    `cutoff`, the criterion used by Braginsky, Levy and O'Donnell. Each exception is
+    treated as having its own form, and a new word table spreads its probability
+    evenly over the e + 1 forms, as in their setup."""
+    kw = {**DEFAULT, **over}
+    b = kw["b"]
+    last = -1
+    for e in range(0, int(max_share * N)):
+        c, exc = lexicon(N, e, t)
+        m, _, order = best_analysis(c, exc, **kw)
+        n_frag = c[order[:m]].sum()
+        pred = (n_frag + b / (e + 1)) / (n_frag + b) if m > 0 else 1 / (e + 1)
+        if pred > cutoff:
+            last = e
+    return last
+
+
 if __name__ == "__main__":
     # ---- Validation: is the searched family where the true optimum lives? ----
     print("Validation by exhaustive search (N = 12)")

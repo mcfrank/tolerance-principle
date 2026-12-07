@@ -119,6 +119,29 @@ pd.DataFrame(rows).set_index("N")
 
 With more exposure, frequent regular items become worth storing whole, which leaves fewer for the rule. The threshold falls with tokens per type, not with the number of exceptions.
 
+## Comparison with an independent implementation
+
+@braginsky_draft study a simplified productivity-and-reuse model that is close to this one: the same two linked processes, the same kind of corpus, and a search that stores the most frequent items first. Two choices differ, and both are instructive.
+
+- **The criterion.** They call a rule productive when a new stem takes it with probability above one half. The criterion used above (whether any regular type goes through the rule) is looser.
+- **The concentration parameter.** They set it to the value at which a corpus of 100 types would be expected to occupy 100 tables, about 37 here, and hold it fixed across class sizes. The results above use values of 10 or less.
+
+```{python}
+#| label: tbl-predictive
+#| tbl-cap: "This chapter's model under the criterion of Braginsky, Levy and O'Donnell (a new stem takes the regular form with probability above one half), for two concentration parameters. Entries are the largest tolerated proportion of exceptions; exceptions each have their own form."
+from scipy.special import digamma
+from scipy.optimize import brentq
+import tp_checks as tp
+b_fit = brentq(lambda a: a * (digamma(a + 100 * tp.harmonic(100)) - digamma(a)) - 100, 1e-3, 500)
+rows = [{"N": N, "concentration 1": F.threshold_predictive(N, b=1.0, b_s=1.0) / N,
+         f"concentration {b_fit:.1f}": F.threshold_predictive(N, b=b_fit, b_s=b_fit) / N} for N in (10, 20, 40, 70, 100)]
+pd.DataFrame(rows).set_index("N").round(2)
+```
+
+With a small concentration parameter the rule is productive at every size, as above. With theirs, nothing is productive for small classes and the tolerated proportion climbs to about two thirds at $N = 100$, which is close to what they report (a rise from about 10% near $N = 20$ to 67% at $N = 100$). This is not a replication of their code, and details of the scoring differ.
+
+The two results agree on the direction that matters: **the tolerated proportion increases with $N$, the opposite of the Tolerance Principle.** They also show why. A new stem takes the rule when the traffic through the fragment outweighs the concentration parameter, and traffic grows with the size of the corpus. How steeply the curve rises therefore depends on how the concentration parameter is set relative to corpus size, which the theory does not fix.
+
 ## What this means
 
 - **The two accounts differ in kind.** Here productivity is driven by the presence of rare regular types, which is the logic of Baayen's hapax-based measures. Exceptions are close to irrelevant. In the Tolerance Principle, exceptions are the whole story.
