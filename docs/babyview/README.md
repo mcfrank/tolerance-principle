@@ -1243,3 +1243,62 @@ of the 23 children with CDIs.
 
 **Limits.** Batch 2 is 100 clips of CDI verbs from 14 children, coded by one person. The
 eight-per-call result is from 44 calls. Speed was measured for a few minutes, not hours.
+
+## Second coder: agreement, and a first look at batch 4 (`37_second_coder.py`, 2026-12-07)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+The second coder (AE) finished all double-code rows: 51 clips of batch 1, 27 of batch 2, and
+75 clips and 8 windows of batch 4. The first coder's batch 4 sheets were still empty on
+2026-12-07, so batch 4 is scored here from the second coder alone. Only categorical columns
+were read. "Target-child word" is defined as before; `CHILD_UNSURE` counts as not the target
+child (strict) unless marked lenient.
+
+**The coders agree (batches 1 and 2, 78 clips).**
+
+| | batch 1 (51) | batch 2 (27) | both (78) |
+|---|---|---|---|
+| target-child word: agreement | 92% | 93% | 92% |
+| kappa [95% bootstrap] | 0.83 [0.67, 0.96] | 0.85 [0.62, 1.00] | 0.84 [0.72, 0.95] |
+| target child speaking: agreement, kappa | 92%, 0.79 | 96%, 0.65 | 94%, 0.79 |
+
+This passes the plan's mark (kappa of at least 0.6). All 6 disagreements run one way: coder 1
+says yes, coder 2 says no (47% vs 40% yes). Three are word against babble, two are who is
+speaking, one is whether the word matches. Scoring coder 2 against coder 1 as if coder 2 were
+a system gives precision 1.00, recall 0.84, F1 0.91. That is the ceiling for any system's F1
+against one coder.
+
+**The judge's F1 depends on whose codes are the truth.** Argon (8 words per call) on the same
+78 clips: F1 0.84 against coder 1 (accept-all 0.64), 0.77 against coder 2 (accept-all 0.57).
+The judge accepts 5 of the 6 disputed clips. The gap between coders (0.07) is as large as the
+gaps between judge models in the pilot.
+
+**Batch 4, 18 months and over (45 unfiltered child-labelled words, 18 children).**
+
+- Target-child word: 33% [21%, 48%] (lenient 36%); the target child is speaking in 73%.
+  The rest: target child but not that word 40%, adult 11%, other child 7%, a child but unsure
+  which 7%, media 2%.
+- By age band: 20% (18-22, n 10), 10% (22-26, n 10), 31% (26-30, n 13), 67% (30+, n 12).
+- Argon judge at 50: precision 0.87, recall 0.87, F1 0.87 [0.70, 0.97 over children], against
+  accept-all 0.50. AUC 0.97. It keeps 33% of words. Its 2 false accepts are another child and
+  a child the coder could not place.
+- Other signals are weak on their own: ASR word score AUC 0.70, rerun key-child at the word
+  0.53, no other child at the word 0.57.
+
+**Batch 4, 12-18 months (30 words the judge accepted, 17 children).** Target-child word 60%
+[42%, 75%] (lenient 67%). Judge confidence does not separate them further (AUC 0.61; 27 of 30
+are at 90 or more). Per child the double-coded subset has 1 to 5 clips, too few for the
+per-child rule; that needs the first coder's full set.
+
+**Another child in the clip.** The coder heard another child (yes or unsure) in 14 of 75 clips,
+all in homes the detector calls multi-child and none of 32 in single-child homes. None of those
+14 clips is a target-child word, against 54% of the other 61. The judge's own speaker label
+does not carry this: it calls 4 of 5 other-child clips and 5 of 7 unsure-child clips the target
+child.
+
+**Windows (8 of 40).** Target-child words were heard in 3 windows: 12 words, 8 in the
+transcript and 4 missing. Too few to estimate recall.
+
+**Limits.** One coder for batch 4 so far, 45 and 30 clips; band estimates rest on 10 to 13
+clips each. Coder 2 is the stricter coder, so these batch 4 rates may be a little lower than
+coder 1's will be.
