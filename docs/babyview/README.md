@@ -1189,3 +1189,57 @@ out of the instructions doc.
 These are Argon's answers, not checked against a coder yet.
 
 **Audio size:** 146 MB as WAV, 78 MB as FLAC.
+
+## Pilot for the full judge pass: model, cost and speed (`35_judge_scale.py`, `36_judge_pilot_score.py`, `run_judge_pilot.sh`, 2026-12-07)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** Gemini 4 Argon is the right model for judging, and sending eight words per
+call makes the full pass cheap: about $1,900 for the 1,044,814 child-labelled words of all 51
+children, at list price. Nothing has been run at scale.
+
+**Why now.** The lab's Gemini credits expire on 2027-01-30. Outputs are kept; validation
+follows when batch 4 is coded. Settings are those fixed in `AUDIT.md`.
+
+**Models.** Argon is one of Google's two top-priced "frontier" Gemini 4 models, not the
+cheap tier. Each model judged the 349 clips a human has coded (3 s either side, informed
+prompt, accept at 50). Batch 2 is the fair test: 100 clips with no child-voice filter, half of
+them true, where accepting every word gives F1 0.67.
+
+| Model, words per call | Batch 2: P | R | F1 | AUC | All 349: F1 | Tokens per word, in / out | Full pass, list price |
+|---|---|---|---|---|---|---|---|
+| Argon, 1 | 0.89 | 0.84 | 0.87 [0.76, 0.94] | 0.93 | 0.82 | 968 / 71 | $5,540 |
+| Argon, 8 | 0.87 | 0.92 | 0.89 [0.83, 0.96] | 0.93 | 0.84 | 294 / 33 | $1,920 |
+| Neon, 1 | 0.88 | 0.86 | 0.87 [0.80, 0.93] | 0.92 | 0.83 | 971 / 1,280 | $23,100 |
+| 3.8 Flash, 1 | 0.79 | 0.74 | 0.76 [0.69, 0.82] | 0.84 | 0.73 | 813 / 582 | $2,920 |
+
+- **Argon is cheapest in practice** because it barely reasons before answering (22 tokens per
+  word, against 1,236 for Neon and 530 for 3.8 Flash). Output tokens cost five times input.
+- **Eight words per call loses nothing** here and cuts cost by two thirds, because the
+  instructions are no longer repeated for every word.
+- **Hydrogen, Carbon and 3.5 Transcribe are blocked** by the university's Google Cloud policy
+  on allowed models, so they are untested.
+- Batch mode halves these prices but needs the audio in a cloud bucket.
+
+Prices are Vertex list prices per million tokens on 2026-12-07, global endpoint: Argon $4 in,
+$20 out (doubled on 2026-12-01 when a launch discount ended); Neon $3, $15; 3.8 Flash $0.75,
+$3.75 until 2026-12-31.
+
+**Speed, Argon, one word per call, from one process on ccn2.**
+
+| Parallel calls | Words per minute | Median wait per call | Retries | Failures |
+|---|---|---|---|---|
+| 16 | 101 | 3.9 s | 1 | 0 |
+| 64 | 613 | 4.1 s | 0 | 0 |
+| 160 | 698 | 7.4 s | 1 | 0 |
+
+One process stops gaining past about 64 calls. With eight words per call, 12 parallel calls
+already gave 650 words per minute. Cutting the audio takes 0.1 s per word. The work is waiting
+on Google, so one machine is enough and the audio stays on ccn2.
+
+**Transcribing instead of judging.** Argon on 40 thirty-second snippets used 1,370 tokens in
+and 467 out each: $1.78 per hour of audio, or about $3,800 for the 2,128 hours (a lower bound)
+of the 23 children with CDIs.
+
+**Limits.** Batch 2 is 100 clips of CDI verbs from 14 children, coded by one person. The
+eight-per-call result is from 44 calls. Speed was measured for a few minutes, not hours.
