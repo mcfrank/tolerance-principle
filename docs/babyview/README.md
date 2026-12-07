@@ -1302,3 +1302,44 @@ transcript and 4 missing. Too few to estimate recall.
 **Limits.** One coder for batch 4 so far, 45 and 30 clips; band estimates rest on 10 to 13
 clips each. Coder 2 is the stricter coder, so these batch 4 rates may be a little lower than
 coder 1's will be.
+
+## Pilot: asking the judge whether another child is audible (`38_other_child_pilot.py`, `run_other_pilot.sh`, 2026-12-07)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Result: the extra question does not help, so the judge prompt stays as it is.** The second
+coder's "another child in the clip" marks clips that are never a target-child word (0 of 14),
+so we asked Argon the same thing: a 0-100 score that a child other than the target child can
+be heard anywhere in the clip (`35_judge_scale.py --ask-other`). Three runs over all 377 batch 4
+clips, 8 words per call, no failed calls: the current prompt, the prompt with the extra question,
+and the extra question with 5 s of context each side (what the coders heard) instead of 3 s.
+Truth is the second coder's 75 clips.
+
+| | current prompt | + question | + question, 5 s context |
+|---|---|---|---|
+| cost per 1,000 words; full pass of 1.05M words | $1.85; $1,940 | $2.05; $2,150 | $2.47; $2,600 |
+| finds the coder's 10 "another child" clips (score 50+) | - | 3 of 10 (7 flagged) | 4 of 10 (11 flagged) |
+| AUC for coder YES / YES or UNSURE | - | 0.63 / 0.73 | 0.70 / 0.76 |
+| 18+ months (45): precision, recall, F1 | 0.76, 0.87, 0.81 | 0.71, 0.80, 0.75 | 0.71, 0.80, 0.75 |
+| under 18 months (30): accepted, real | 28, 61% | 24, 58% | 25, 68% |
+
+- **Argon mostly does not hear the other child.** Its median score on the clips where the coder
+  heard one is 5 (3 s) or 17.5 (5 s) out of 100.
+- **As a filter it removes almost nothing that matters.** Of the judge-accepted clips that are
+  not target-child words, the flag catches 1 of 15 (3 s) or 2 of 13 (5 s), and it also flags
+  1 or 2 real ones.
+- **The score is not noise.** Over all 377 clips it flags 14% in multi-child homes and 1% in
+  single-child homes, and 27% against 5% where the rerun detector hears another child at the
+  word. It is just too insensitive to use.
+
+**Side finding: the judge's decisions move between runs.** On the 240 unselected clips at 18+
+months, the accept/reject decision is the same in 90% of clips between the pool run (1 word per
+call) and the current prompt at 8 per call, 93% with and without the extra question, and 89%
+between 3 s and 5 s of context. Answers are nearly all extreme (4-8% fall between 20 and 80), so
+these are flips, not wobble at the cut-off. On the 45 coded clips the four runs give F1 0.87,
+0.81, 0.75 and 0.75; the differences are 1 to 3 clips. Combining runs (mean, or all must accept)
+does not beat a single run here (F1 0.76 to 0.81; under 18 months 63-68% real).
+
+**Limits.** 75 clips from one coder, with 10 "another child" clips; the 18+ comparison rests on
+15 real words. The under-18 clips were chosen because the pool run accepted them, so that run's
+30 of 30 is by construction.

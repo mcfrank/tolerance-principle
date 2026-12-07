@@ -12,7 +12,8 @@ informed prompt, a 0-100 confidence that the target child said the word.
                   flight and --per-call words in each call. Resumable: items already answered
                   in the output are skipped.
 
-Output (private): <out>/<tag>.jsonl, one row per word (item, conf, speaker, said, error), and
+Output (private): <out>/<tag>.jsonl, one row per word (item, conf, speaker, said, error; plus
+`other` with --ask-other), and
 <out>/<tag>.stats.json (calls, tokens, time, errors by kind). Prints counts only.
 
 Usage:
@@ -48,6 +49,11 @@ QVK = (
     "if not; UNCLEAR.\n"
     "- target_child_said: a whole number from 0 to 100, your probability that the TARGET CHILD said this word "
     "at about this time."
+)
+QO = (  # optional extra question (--ask-other), piloted 2026-12-07
+    "\n- other_child: a whole number from 0 to 100, your probability that a child OTHER than the target child "
+    "can be heard anywhere in this clip (a sibling or another child speaking, babbling, crying or laughing), "
+    "whether or not they said the word."
 )
 
 
@@ -93,6 +99,7 @@ def main():
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--pad", type=float, default=3.0)
+    ap.add_argument("--ask-other", action="store_true", help="also ask whether another child is audible in the clip")
     a = ap.parse_args()
     if a.build_frame:
         return build_frame(a.work)
@@ -115,8 +122,18 @@ def main():
     groups = [it.iloc[i:i + a.per_call] for i in range(0, len(it), a.per_call)]
     client = genai.Client(vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=a.location,
                           http_options=types.HttpOptions(timeout=240_000))
+    Answers, extra = G.Answers, ""
+    if a.ask_other:
+        from pydantic import BaseModel
+
+        class AnsO(G.Ans):
+            other_child: int
+
+        class Answers(BaseModel):
+            answers: list[AnsO]
+        extra = QO
     cfg = types.GenerateContentConfig(system_instruction=G.INFORMED, response_mime_type="application/json",
-                                      response_schema=G.Answers, temperature=0.0, max_output_tokens=16000)
+                                      response_schema=Answers, temperature=0.0, max_output_tokens=16000)
     lock = threading.Lock()
     st = dict(calls=0, words=0, prompt=0, cached=0, out=0, thoughts=0, retries=Counter(), errors=Counter(), lat=[], cut=[])
     fh = open(dest, "a")
@@ -139,9 +156,9 @@ def main():
                 raise RuntimeError("audio cut failed")
             if len(rows) == 1:
                 parts = [types.Part.from_bytes(data=cl[0][0], mime_type="audio/wav"),
-                         G.QV + f'1. "{rows[0].word}" at {cl[0][1]:.1f} to {cl[0][2]:.1f} s']
+                         (G.QV.rstrip("\n") + extra + "\n\n" if extra else G.QV) + f'1. "{rows[0].word}" at {cl[0][1]:.1f} to {cl[0][2]:.1f} s']
             else:
-                parts = [QVK.format(n=len(rows), speakers=G.SPEAKERS)]
+                parts = [QVK.format(n=len(rows), speakers=G.SPEAKERS) + extra]
                 for i, (r, c) in enumerate(zip(rows, cl), 1):
                     parts += [f'Clip {i}: "{r.word}" at {c[1]:.1f} to {c[2]:.1f} s', types.Part.from_bytes(data=c[0], mime_type="audio/wav")]
             for k in range(7):
@@ -157,11 +174,13 @@ def main():
                         st["retries"][kind] += 1
                     time.sleep(min(60, 2 ** k) + random.random())
             um = g_.usage_metadata
-            ans = (g_.parsed or G.Answers(**json.loads(g_.text))).answers
+            ans = (g_.parsed or Answers(**json.loads(g_.text))).answers
             got = {x.n: x for x in ans}
             for i, r in enumerate(rows, 1):
                 if i in got:
                     res[r.item].update(conf=got[i].target_child_said, speaker=got[i].speaker, said=got[i].said)
+                    if a.ask_other:
+                        res[r.item]["other"] = got[i].other_child
                 else:
                     res[r.item]["error"] = "no answer for this clip"
             with lock:
