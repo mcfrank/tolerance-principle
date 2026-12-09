@@ -1423,3 +1423,55 @@ not in the shared release tree, which has no transcripts yet; if the released ta
 frame must be rebuilt. The judge check is 400 words per group from one run, and the judge's
 decisions move by about 10% of words between runs. Ages come from the registry's recording date
 and rounded birth date.
+
+## Full judge pass over 2026.2: where things live, clean-up, smoke tests, launch (2026-12-09)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Status: the full pass (all ages, 1,839,064 words, estimate $3,400) was launched at 14:24 on
+2026-12-09 after the tests and smoke runs below passed. Results will be added here when it ends.**
+
+**Where things live.**
+- *Annotations.* The lab guide (`bv-annotations/docs/gemini-annotation.md`, section 5) puts a
+  layer in `/ccn2b/dataset/babyview/<release>/outputs/annotations/<layer>/` with a README and
+  MANIFEST entries, as 2026.1 does for `referent` and `language`. So this layer belongs in
+  `2026.2/outputs/annotations/child_speech/`. That `outputs/` folder is not writable by us
+  (owner achandr2, no transcripts or annotations in it yet), so the pass runs in private scratch
+  (`judge/full_2026_2/`) and is landed later.
+- *Code.* The production runner now lives in `babyview-project/bv-annotations`, `child_speech/`
+  (pull request 1): `judge_child_speech.py` (frame, run, consolidate), 18 tests, `run_release.sh`,
+  README. It is a port of `35_judge_scale.py` with the prompt unchanged. New over the old runner:
+  audio roots and release index as arguments, a spend cap, a stop when half of the last 200 calls
+  fail, a per-call log without ids, shards for several processes, a parquet consolidation.
+  Validation and analysis stay in this repo.
+- *Audio.* The new recordings' mp3s exist only on Oak. Oak delivered 0.5-0.65 MB/s to ccn2 by
+  rsync or sftp, on one stream or four (about 33 h for 74 GB), while ccn2's network and disk
+  were idle. So the judge uses a working copy re-extracted from the source mp4s with the
+  pipeline's recipe (`extract_mp3_work.sh`; 16 processes, about 1.1 recordings per second). On
+  3 recordings the re-extracted and Oak files have the same byte and sample counts but are not
+  identical (largest sample difference 4-5% of full scale, correlation 0.99996-0.99998): a
+  different encoder build. The slow Oak copy continues into `2026.2/mp3/`
+  (`sync_mp3_2026_2.sh`) so the release tree gets the canonical files.
+
+**Smoke tests** (all Argon, 8 words per call, 3 s context; $24.92 in all).
+
+| test | result |
+|---|---|
+| unit tests (fake model, fake audio) | 18 of 18 pass; one caught a real bug (shard checkpoints listed with the call logs) |
+| spend cap and resume, 1,200 words (`smoke_2026_2_1_cap_resume.sh`) | cap of $1 stopped the run at $1.71 (in-flight calls finish, so at most one call per worker over); rerun judged the remaining 288; third run had nothing to do |
+| port against the old runner, same 1,200 words | same accept/reject decision 94.3%; identical score 69.9%; accepted 29.8% old, 30.3% new |
+| speed (`smoke_2026_2_2_speed.sh`), words per minute | 1 process x 12 calls: 555; 1 x 48: 1,910; 4 x 12: 2,165; 4 x 48: 7,387; no retries, no failed calls |
+| new recordings (`smoke_2026_2_3_new_recordings.sh`), 1,600 words, 585 recordings, 7 children, 2 shards | 1,600 judged, 0 failed; accepted 38% at 22-26 months (n 118), 55% at 26-30 (239), 73% at 30+ (1,243); 3% of scores between 21 and 79 |
+| frame from the production command, 2026.1 part | 1,046,486 words, the same items as `39_frame_2026_2.py` |
+
+- **The same request sent twice agrees on 94% of decisions.** The port check sends the old
+  runner's requests again (about three quarters of them word for word; the rest regrouped
+  after the capped stop). This is the first estimate of pure repeat agreement; the earlier 89-93%
+  figures were across changed set-ups.
+- The cost per 1,000 words is $1.83 in every run (291 tokens in, 33 out per word).
+
+**Launch.** `chain_full_2026_2.sh` on ccn2: part 1, the relabelled 2026.1 table (1,046,486
+words, cap $2,130); then, once the audio extraction reports 9,038 files and no failures, part 2,
+the new recordings (792,578 words, cap $1,613). Four shard processes of 48 calls each, one retry
+pass for failed words, then consolidation to parquet. In its first 5 minutes: 10,600 words per
+minute, no failed calls, $1.83 per 1,000. `full_pass_progress.py` prints counts.
