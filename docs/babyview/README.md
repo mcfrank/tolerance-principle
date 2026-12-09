@@ -1343,3 +1343,81 @@ does not beat a single run here (F1 0.76 to 0.81; under 18 months 63-68% real).
 **Limits.** 75 clips from one coder, with 10 "another child" clips; the 18+ comparison rests on
 15 real words. The under-18 clips were chosen because the pool run accepted them, so that run's
 30 of 30 is by construction.
+
+## 2026.2 transcripts: coverage, the speaker-rule fix, and the judge frame (`39_frame_2026_2.py`, `40_relabel_check.py`, `run_relabel_check.sh`, 2026-12-09)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Result: the new transcripts are complete and in the 2026.1 format, and the whole-release
+judge frame is 1.84M key-child words (about $3,400 for one Argon pass, up from $1,940 for
+2026.1 alone). The pipeline's speaker rule was fixed between releases; at 18+ months the fix
+swaps one poor 6% of key-child words for another and leaves the share the judge accepts
+unchanged (46%).** The audio for the new recordings is not on ccn2 (archived to Oak), so the
+judge has not been run on them yet.
+
+**Coverage.** The transcription pipeline (tanawm) wrote
+`/data2/tanawm/bv2026.2/transcription/fixed/merged_transcripts_parsed.csv`: same 21 columns as
+2026.1's table, 4.27M words, 9,030 recordings, 27 children, 1,283 h. It covers 9,030 of the
+9,040 recordings that are new in the 2026.2 index (the other 10 total 0.4 h), none outside the
+index and none already in 2026.1. With 2026.1 (16,008 of 16,306 transcribed, 2,667 of 2,701 h)
+the release has transcripts for 25,038 of 25,346 recordings, 3,950 of 3,984 h. Words per hour
+(3,095 old, 3,311 new) and mean ASR score (0.553, 0.550) match, so nothing suggests different
+ASR settings. Key-child words per hour are higher in the new part at 12-22 months (435 against
+289 at 12-18; 477 against 384 at 18-22) and similar or higher above; the new part has 5
+children at 12-18 months against 43, so this may be the children and not the pipeline.
+
+**The speaker-rule fix.** A word takes the voice type of the detector segment that overlaps it
+most. Up to 2026.1 the overlap was miscomputed as 0, so a word touching two segments took
+whichever sorted first (`bvtx/align.py`). The new transcripts use the fixed rule, and the
+pipeline relabelled 2026.1 the same way
+(`/data2/tanawm/bv2026.1/relabel/fixed/merged_transcripts_parsed_2026.1.csv`; only `speaker`
+differs from the release table). In 2026.1:
+
+- 2.9% of 8.26M alphabetic words change label.
+- Key child: 1,109,251 before, 1,122,540 after. 81,504 lose the label (7.3% of the old set; 72%
+  go to adult female, 14% adult male, 14% other child) and 94,793 gain it (8.4% of the new set).
+- 93.6% of the earlier judge frame (1.04M words) and 355 of the 377 batch 4 clips (94%) are
+  still key-child words. Batches 1, 2 and 4 therefore still describe 92-94% of the fixed
+  labels; none of them sampled the gained words.
+
+**Are the gained words good or bad? (judge only.)** 400 words each of kept, gained and lost, at
+18+ months in 2026.1 (638,014 / 38,235 / 37,792 in the frame; 31 children drawn), Argon with
+the full-pass settings, 1,200 words, no failed calls, $2.24:
+
+| group | judge accepts | judge hears the target child speaking |
+|---|---|---|
+| kept (400) | 48% [43, 53] | 80% |
+| gained by the fix (400) | 19% [16, 23] | 37% |
+| lost by the fix (400) | 22% [19, 27] | 37% |
+
+- **The fix is neutral for us.** The share of the whole key-child frame that the judge accepts
+  is 46.3% under the old labels and 46.1% under the fixed ones, and the number of accepted words
+  is the same (463 against 462 per 1,000 old-frame words).
+- **Words on a boundary between two speakers are poor under either rule**: about 1 in 5 accepted
+  against 1 in 2, and the judge hears an adult in 6 of 10. They are 6% of the frame at 18+.
+- The judge is not truth (F1 0.75-0.87 against one coder), so these shares are relative. No
+  human has coded a gained word.
+
+**Frame for the full pass** (`judge/frame_2026_2.csv.gz`, private): key-child words under the
+fixed labels in both tables, alphabetic, with times, 3 s or shorter, in the 2026.2 index, with
+the same item ids as before. 1,839,064 words, 51 children, 24,602 recordings; 977,684 were in
+the earlier frame.
+
+| age (months) | 2026.1 words (children) | new words (children) | cost at $1.85 per 1,000 |
+|---|---|---|---|
+| under 12 | 65,510 (30) | 0 | $121 |
+| 12-18 | 304,727 (43) | 61,333 (5) | $677 |
+| 18-22 | 164,057 (33) | 182,880 (13) | $642 |
+| 22-26 | 144,597 (22) | 185,725 (13) | $612 |
+| 26-30 | 120,705 (19) | 40,842 (4) | $299 |
+| 30+ | 246,890 (15) | 321,788 (12) | $1,052 |
+| all | 1,046,486 | 792,568 | $3,402 |
+
+18+ months only: 1,407,484 words, about $2,600. 12+ months: 1,773,544 words, about $3,280.
+Audio is on ccn2 for the 2026.1 part only (57% of the frame).
+
+**Limits.** The relabelled 2026.1 table and the new table sit in the pipeline's working folders,
+not in the shared release tree, which has no transcripts yet; if the released tables differ, the
+frame must be rebuilt. The judge check is 400 words per group from one run, and the judge's
+decisions move by about 10% of words between runs. Ages come from the registry's recording date
+and rounded birth date.
