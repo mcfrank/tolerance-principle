@@ -1544,6 +1544,11 @@ reports hearing). Numbers 1-3 are the three problems in the mission statement.
 - When the judge hears an adult, another child or media, it says the word *was* said in 82% of
   cases (382,971 of 466,501): those are real words given to the wrong speaker.
 - The speaker was "unclear" for 102 words.
+- **The other-child share is probably too low.** The judge found only 3 or 4 of 10 clips where
+  a coder heard another child (pilot above), and the coder heard one in 14 of 75 batch 4 clips
+  (19%) against the judge's 5% here. So some words in "target child, not that word", and some
+  accepted words in homes with siblings, are likely another child. The split between problems
+  2 and 3 is the judge's, not a measured one.
 
 **Repeatability.** Two earlier runs judged some of the same words in different groups of 8.
 
