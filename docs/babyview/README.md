@@ -1739,3 +1739,15 @@ README in the release tree (`/ccn2b/dataset/babyview/2026.2/outputs/annotations/
 its `MANIFEST.tsv` row refreshed, all 32 rows match their files) and in
 `babyview-project/bv-annotations` pull request 3 (docs only, open). The earlier tree README and
 manifest are kept on ccn2 in `judge/full_2026_2/land/`.
+
+## Verb counts available from the judged layer (`46_verb_counts_check.py`, 2026-12-10)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+Asked by the verb-analysis session; full answer in `docs/HANDOFF_verbs_v2_reply.md`. No export
+has been made. For the 24 children in the key at 18 months and over: 113,706 accepted verb
+tokens (96,834 at a cut of 90), 55% of them from recordings new in 2026.2; 22 of 73 Words &
+Sentences administrations (11 children) have 1,000 or more within two months either side. Of
+4,542 child-by-lemma verb types, 34% rest on a single accepted token. On the coded clips the
+layer's precision shows no trend with word frequency or with how often the child uses the
+word, but only 5 accepted clips come from single-token types.
