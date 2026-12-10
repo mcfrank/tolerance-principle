@@ -1751,3 +1751,37 @@ Sentences administrations (11 children) have 1,000 or more within two months eit
 4,542 child-by-lemma verb types, 34% rest on a single accepted token. On the coded clips the
 layer's precision shows no trend with word frequency or with how often the child uses the
 word, but only 5 accepted clips come from single-token types.
+
+## Verb export v2 from the judged layer (`47_verb_export_v2.py`, 2026-12-10)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** The second verb export is made (aggregates only, same pseudonyms as the
+first). It is on ccn2 in `export_v2/` and in the local, git-ignored `data/babyview/v2/`; it is
+**not committed**, because `docs/HANDOFF.md` leaves that to the data owner. Judging cuts the verb "leak" at 12 months and under from 41 to 8
+tokens per hour, not to zero.
+
+- **Size.** 24 children, 521 child-months, 20,332 recordings, 3,247 hours (lower bound).
+  1,683,293 child-labelled tokens, 93.5% judged, 706,516 accepted. Whitelisted verb tokens:
+  314,920 labelled, 128,993 accepted at 50, 109,119 at 90 (63,290 and 65,703 accepted in the
+  2026.1 and new recordings).
+- **Against the first export**, same recordings and 23 children: 915,429 child tokens against
+  902,201 (the corrected labels add 1.5%); whitelisted verb tokens 168,389 against 168,273.
+- **Leak floor, 12 months and under** (22 children with an hour or more, 411 hours): 7.7
+  accepted verb tokens per hour pooled, against 41.2 labelled. By child: 0.0, 0.5, 6.8, 14.0,
+  31.3 (min, quartiles, max). A quarter of the children are near zero; the top quarter still
+  have 14 or more an hour.
+- **Paired administrations.** Of 73 Words & Sentences administrations (22 children), 31 have 500
+  or more accepted verb tokens within two months either side, 22 have 1,000 or more (11
+  children), 9 have 2,000 or more.
+- **Rejected verb tokens by who the judge heard:** target child 90,954, adult 58,953, another
+  child 17,289, media 3,823, none or unclear 898.
+- **Age.** Recording date minus rounded date of birth, as in the first export. The birth-date
+  file and the registry agree for all 23 children in both; one child (`bv13`) is only in the
+  registry and so is new in this export. 15 of 20,347 recordings have no usable date (8,752
+  tokens dropped).
+- **Checks before it left ccn2.** Every lemma is on the whitelist, every form is a listed verb
+  form, every id is a pseudonym, all other fields are numbers, and no file contains a subject
+  or recording id.
+- **Not done.** No export for the 27 children outside the key (they have no pseudonyms and no
+  CDIs). The proposed listening batch on accepted verb tokens has not been drawn.
