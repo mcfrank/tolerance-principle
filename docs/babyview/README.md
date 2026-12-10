@@ -1605,3 +1605,131 @@ from the tree's owner, the layer is in `/ccn2b/dataset/babyview/2026.2/outputs/a
 - Not landed: the vocabulary hand-off tables (private to that project) and the summary by child.
 - The release index has 51 subject ids; the tree's README says 50 children.
 
+
+## Batch 4 scored: the judge against the first coder (`44_batch4_score.py`, `45_batch4_figure.py`, 2026-12-10)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** At 18 months and over the released layer works: 87% of the words it accepts
+are words the coder heard the target child say, against 47% of all child-labelled words, and it
+keeps 80% of the true ones (F1 83% against 64% for trusting every word). Three limits: the
+transcript and its speaker labels already miss about 30% of what the child says, so only about
+half of the child's words end up accepted; precision is lower in homes with siblings (79%
+against 93%); and at 12-18 months the two coders do not agree on which accepted words are real,
+so that age is still unvalidated.
+
+![Batch 4: the judge against a human coder](batch4_validation.png)
+
+**What was coded.** Emma (coder 1) coded all 377 clips and 40 windows, blind to age and to the
+judge. Only categorical columns and the window word numbers were read. Truth is "target-child
+word" as before (target child speaking, a word, and the transcript's word matches or partly
+matches), strict unless marked. Four cells held "UNSURE", which is not in the code list; they
+count as unclear. The batch covers the 23 children with CDIs, 2026.1 recordings, words of 3 s
+or less. Intervals resample children. "Weighted" turns the even-over-children draw back into
+all words (each child's word count over clips drawn).
+
+**The four checks stated in `AUDIT.md`.**
+
+| Check | Result |
+|---|---|
+| 1. Judge beats trusting every word (18+, pooled) | **Yes.** F1 85% against 64%, gain +21 points [+12, +30], for the run made when the batch was drawn. Released layer: 83% against 64%, +19 [+10, +28]. |
+| 2. At 22+ months some cut keeps half the words at 90% right (placeholder bar) | **Borderline.** At the cut of 50 the layer keeps 46% of clips at 90% right; weighted to all words it keeps 54% at 91% [78%, 98%]. Only 52% of clips are true, so "half" needs near-perfect recall. |
+| 3. Coders agree, kappa at least 0.6 | **Yes at 18+, no at 12-18.** All 75 double-coded clips: 0.65 [0.47, 0.81]. 18+ (45 clips): 0.86 [0.69, 1.00]. 12-18 months, accepted words (30 clips): 0.29 [-0.09, 0.62]. |
+| 4. Under 18 months, a child is usable with 3 of 7 accepted clips real | 13 of 16 children with 7 clips pass, 3 fail; 6 children have too few clips. See the cautions below before using this. |
+
+**18 months and over: how many child-labelled words are right** (240 random words, 22 children).
+
+| Age (months) | Clips | Children | Target-child word | Weighted to all words |
+|---|---|---|---|---|
+| 18-22 | 60 | 22 | 33% [20%, 48%] | 35% [20%, 49%] |
+| 22-26 | 60 | 15 | 43% [30%, 55%] | 41% [31%, 53%] |
+| 26-30 | 60 | 14 | 55% [40%, 69%] | 67% [42%, 87%] |
+| 30 and over | 60 | 12 | 57% [42%, 72%] | 62% [40%, 81%] |
+| all 18+ | 240 | 22 | 47% [36%, 57%] | 53% [38%, 64%] |
+
+- The rest (unweighted): target child but not that word 35%, adult 7%, another child 5%, a child
+  but unsure which 3%, media or unclear 2%. The target child is speaking in 82% of clips. So
+  the main error is a word written over the child's babble or another word, as the judge's own
+  labels said in the full pass.
+- Children differ a lot: for the 13 children with 8 or more clips the share runs 8%, 35%, 59%,
+  69%, 76% (min, quartiles, max).
+- The judge accepts 44% of these clips and the coder finds 47% true, so the judge's accepted
+  share is close to the true share in aggregate.
+
+**18 months and over: the released layer as judge** (the 229 clips still labelled as the child
+after the speaker-label fix; accept at 50).
+
+| Age (months) | Clips | Precision | Recall | F1 | F1, trusting every word |
+|---|---|---|---|---|---|
+| 18-22 | 56 | 76% [56%, 94%] | 89% [75%, 100%] | 82% [67%, 93%] | 49% |
+| 22-26 | 59 | 95% [86%, 100%] | 81% [65%, 93%] | 88% [77%, 95%] | 61% |
+| 26-30 | 57 | 88% [71%, 100%] | 70% [48%, 87%] | 78% [59%, 90%] | 73% |
+| 30 and over | 57 | 87% [73%, 97%] | 84% [72%, 94%] | 86% [76%, 92%] | 72% |
+| all 18+ | 229 | 87% [79%, 93%] | 80% [72%, 87%] | 83% [77%, 89%] | 64% |
+| all 18+, weighted | 229 | 90% [77%, 96%] | 85% [76%, 93%] | 87% [77%, 93%] | 70% |
+
+- The gain is clear up to 26 months and at 30+; at 26-30 it is +5 points [-13, +20].
+- The run made at the draw (1 word per call, all 240 clips) gives precision 89%, recall 81%, F1
+  85%. It and the layer make the same decision on 90% of clips (kappa 0.80). AUC 0.92 and 0.90;
+  the ASR word score alone 0.64.
+- Raising the cut buys little: at 90 the layer is 93% right and keeps 69% of true words (22+);
+  at 95, 94% and 56%.
+- The speaker-label fix by itself changes nothing here: 11 clips lost the child label and 4 of
+  them were true.
+- **False accepts (13 of 100 accepted):** 7 are the target child saying something else, 3 another
+  child, 3 a child the coder could not place.
+- **False rejects (22 of 109 true words):** all scored 10 or less. In 16 the judge heard the
+  target child but not the word; in 6 it heard a woman.
+- **Siblings.** In homes the detector calls multi-child (112 clips) 41% of words are true and the
+  layer's precision is 79%, recall 76%. In single-child homes (128 clips) 52%, 93% and 83%. Of
+  13 clips where the coder heard another child speaking, the judge calls 7 the target child.
+- **Whose codes.** On the 42 double-coded clips the layer's F1 is 82% against coder 1 and 90%
+  against coder 2. The coders differ from each other about as much as the judge differs from
+  either (coder 2 scored against coder 1: F1 82% on all 75).
+
+**12-18 months: words the judge accepted** (137 clips, 22 children).
+
+- 55% [43%, 66%] are target-child words (66% if "a child, unsure which" counts). The rest:
+  another child 15%, target child but not that word 15%, unsure which child 13%.
+- Single-child homes (57 clips, 10 children): 77% true. Multi-child homes (80 clips, 12
+  children): 39%, with another child in 26% and an unplaced child in 20%.
+- Per child, true of coded: 7/7, 6/7, 6/7, 5/7, 5/7, 4/7 (five children), 3/7 (three), 2/7, 1/7,
+  0/7; and for children with fewer clips 5/6, 5/5, 2/5, 0/5, 2/3, 0/1.
+- The judge's score does not sort these further (AUC 0.60). The released layer now accepts 100
+  of the 126 still labelled as the child; 58% of those are true, and 50% of the 26 it rejects.
+- Scaled up, about 8% of child-labelled words at 12-18 months would be true accepted words, and
+  three children hold half of them.
+- **Cautions.** The coders agree on only 67% of these clips (kappa 0.29, 30 clips), mostly over
+  who is speaking and word against babble. Rejected words were not coded at this age, so there
+  is no recall. Treat 12-18 months as unvalidated.
+
+**How many of the child's words survive** (40 ten-second windows at 18+, 16 children; the coder
+heard target-child words in 20 of them, 80 words in all).
+
+| Step | Words | Share of the 80 | Weighted to all windows |
+|---|---|---|---|
+| in the transcript | 65 | 81% [64%, 94%] | 79% [59%, 95%] |
+| and labelled as the child | 56 | 70% [50%, 85%] | 69% [46%, 86%] |
+| and accepted by the layer | 41 | 51% [28%, 69%] | 47% [24%, 66%] |
+
+- The 9 transcribed words with another label: 6 given to a woman, 3 to "unknown". The label
+  fix changes none of them.
+- By age band, heard and accepted: 10 and 1 (18-22), 18 and 14, 26 and 15, 26 and 11 (30+).
+- In the windows 72% of the 78 child-labelled words were ticked as the child's, and 95% [89%,
+  100%] of the 43 the layer accepts. That 72% is higher than the 47-53% from the clips. My
+  reading: in the windows the coder sees the word list and ticks words in one step, with no
+  separate "word or babble" code, and windows with a lot of child speech dominate. The clips
+  are the designed estimate of precision.
+- Two coders on the 8 double-coded windows: kappa 0.70 over 128 listed words (6 and 8 ticked).
+- Rough arithmetic across the two samples, not a measured figure: with precision 87% and
+  end-to-end recall 51% the layer's F1 for "words the child said" is about 64%; trusting every
+  child label (precision about 50%, recall 70%) gives about 58%. The judge mainly buys
+  precision.
+
+**Not covered.** No clip from the new 2026.2 recordings, from the 28 children without CDIs,
+from under 12 months, or from words longer than 3 s. One coder for most clips. The window
+estimates rest on 80 words.
+
+**Private files on ccn2.** `listening/coded_batch4_EM.csv`, `coded_batch4_windows_EM.csv` (mode
+600), `listening/batch4_score.log`, `listening/batch4_score.json` (aggregates; copied here as
+`batch4_score.json`).
