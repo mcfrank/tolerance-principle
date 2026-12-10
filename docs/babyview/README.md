@@ -1678,7 +1678,7 @@ after the speaker-label fix; accept at 50).
   them were true.
 - **False accepts (13 of 100 accepted):** 7 are the target child saying something else, 3 another
   child, 3 a child the coder could not place.
-- **False rejects (22 of 109 true words):** all scored 10 or less. In 16 the judge heard the
+- **False rejects (22 of 109 true words):** three quarters scored 10 or less. In 16 the judge heard the
   target child but not the word; in 6 it heard a woman.
 - **Siblings.** In homes the detector calls multi-child (112 clips) 41% of words are true and the
   layer's precision is 79%, recall 76%. In single-child homes (128 clips) 52%, 93% and 83%. Of
