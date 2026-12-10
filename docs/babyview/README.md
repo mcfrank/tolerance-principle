@@ -1733,3 +1733,9 @@ estimates rest on 80 words.
 **Private files on ccn2.** `listening/coded_batch4_EM.csv`, `coded_batch4_windows_EM.csv` (mode
 600), `listening/batch4_score.log`, `listening/batch4_score.json` (aggregates; copied here as
 `batch4_score.json`).
+
+**Layer README updated (2026-12-10).** The validation numbers above are now in the layer's
+README in the release tree (`/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/README.md`;
+its `MANIFEST.tsv` row refreshed, all 32 rows match their files) and in
+`babyview-project/bv-annotations` pull request 3 (docs only, open). The earlier tree README and
+manifest are kept on ccn2 in `judge/full_2026_2/land/`.
