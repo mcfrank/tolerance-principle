@@ -1,0 +1,464 @@
+{
+ "checks": {
+  "words_in_frame": 1839064,
+  "words_judged": 1839032,
+  "words_unjudged": 32,
+  "recordings": 24602,
+  "children": 51,
+  "words_without_age": 10,
+  "calls": 229896,
+  "failed_calls": 14,
+  "usd": 3368.72,
+  "usd_by_part": {
+   "2026.1": 1917.11,
+   "new": 1451.61
+  }
+ },
+ "overall": {
+  "n": 1839032,
+  "accepted_pct": 42.2,
+  "score_le20_pct": 56.7,
+  "score_21_79_pct": 1.9,
+  "score_ge80_pct": 41.4,
+  "children": 51
+ },
+ "by_part": {
+  "2026.1": {
+   "n": 1046462,
+   "accepted_pct": 38.1,
+   "score_le20_pct": 61.0,
+   "score_21_79_pct": 1.7,
+   "score_ge80_pct": 37.3,
+   "children": 51
+  },
+  "new": {
+   "n": 792570,
+   "accepted_pct": 47.7,
+   "score_le20_pct": 51.1,
+   "score_21_79_pct": 2.1,
+   "score_ge80_pct": 46.8,
+   "children": 27
+  }
+ },
+ "by_band": {
+  "<12": {
+   "n": 65505,
+   "accepted_pct": 19.0,
+   "score_le20_pct": 80.5,
+   "score_21_79_pct": 0.9,
+   "score_ge80_pct": 18.5,
+   "children": 30
+  },
+  "12-18": {
+   "n": 366052,
+   "accepted_pct": 23.8,
+   "score_le20_pct": 75.4,
+   "score_21_79_pct": 1.4,
+   "score_ge80_pct": 23.2,
+   "children": 43
+  },
+  "18-22": {
+   "n": 346931,
+   "accepted_pct": 30.1,
+   "score_le20_pct": 68.9,
+   "score_21_79_pct": 1.8,
+   "score_ge80_pct": 29.4,
+   "children": 39
+  },
+  "22-26": {
+   "n": 330321,
+   "accepted_pct": 38.7,
+   "score_le20_pct": 59.8,
+   "score_21_79_pct": 2.5,
+   "score_ge80_pct": 37.7,
+   "children": 34
+  },
+  "26-30": {
+   "n": 161543,
+   "accepted_pct": 51.4,
+   "score_le20_pct": 47.2,
+   "score_21_79_pct": 2.4,
+   "score_ge80_pct": 50.4,
+   "children": 22
+  },
+  "30+": {
+   "n": 568670,
+   "accepted_pct": 63.6,
+   "score_le20_pct": 35.5,
+   "score_21_79_pct": 1.8,
+   "score_ge80_pct": 62.8,
+   "children": 16
+  }
+ },
+ "by_band_part": {
+  "12-18 | 2026.1": {
+   "n": 304721,
+   "accepted_pct": 22.5,
+   "score_le20_pct": 76.7,
+   "score_21_79_pct": 1.4,
+   "score_ge80_pct": 21.9,
+   "children": 43
+  },
+  "12-18 | new": {
+   "n": 61331,
+   "accepted_pct": 30.2,
+   "score_le20_pct": 68.9,
+   "score_21_79_pct": 1.6,
+   "score_ge80_pct": 29.5,
+   "children": 5
+  },
+  "18-22 | 2026.1": {
+   "n": 164053,
+   "accepted_pct": 28.4,
+   "score_le20_pct": 70.8,
+   "score_21_79_pct": 1.5,
+   "score_ge80_pct": 27.7,
+   "children": 33
+  },
+  "18-22 | new": {
+   "n": 182878,
+   "accepted_pct": 31.7,
+   "score_le20_pct": 67.1,
+   "score_21_79_pct": 2.1,
+   "score_ge80_pct": 30.8,
+   "children": 13
+  },
+  "22-26 | 2026.1": {
+   "n": 144597,
+   "accepted_pct": 41.2,
+   "score_le20_pct": 57.6,
+   "score_21_79_pct": 2.0,
+   "score_ge80_pct": 40.3,
+   "children": 22
+  },
+  "22-26 | new": {
+   "n": 185724,
+   "accepted_pct": 36.8,
+   "score_le20_pct": 61.5,
+   "score_21_79_pct": 2.8,
+   "score_ge80_pct": 35.7,
+   "children": 13
+  },
+  "26-30 | 2026.1": {
+   "n": 120701,
+   "accepted_pct": 53.4,
+   "score_le20_pct": 45.4,
+   "score_21_79_pct": 2.2,
+   "score_ge80_pct": 52.4,
+   "children": 19
+  },
+  "26-30 | new": {
+   "n": 40842,
+   "accepted_pct": 45.6,
+   "score_le20_pct": 52.4,
+   "score_21_79_pct": 3.3,
+   "score_ge80_pct": 44.3,
+   "children": 4
+  },
+  "30+ | 2026.1": {
+   "n": 246885,
+   "accepted_pct": 59.4,
+   "score_le20_pct": 39.4,
+   "score_21_79_pct": 2.0,
+   "score_ge80_pct": 58.5,
+   "children": 15
+  },
+  "30+ | new": {
+   "n": 321785,
+   "accepted_pct": 66.7,
+   "score_le20_pct": 32.4,
+   "score_21_79_pct": 1.6,
+   "score_ge80_pct": 66.0,
+   "children": 12
+  },
+  "<12 | 2026.1": {
+   "n": 65505,
+   "accepted_pct": 19.0,
+   "score_le20_pct": 80.5,
+   "score_21_79_pct": 0.9,
+   "score_ge80_pct": 18.5,
+   "children": 30
+  }
+ },
+ "age12plus": {
+  "n": 1773517,
+  "accepted_pct": 43.1,
+  "score_le20_pct": 55.8,
+  "score_21_79_pct": 1.9,
+  "score_ge80_pct": 42.3,
+  "children": 47
+ },
+ "age18plus": {
+  "n": 1407465,
+  "accepted_pct": 48.1,
+  "score_le20_pct": 50.7,
+  "score_21_79_pct": 2.0,
+  "score_ge80_pct": 47.2,
+  "children": 41
+ },
+ "problem_pct_by_band": {
+  "<12": {
+   "ok": 19.0,
+   "1 adult": 28.7,
+   "1 media": 1.8,
+   "2 other child": 5.4,
+   "3 no speech": 0.4,
+   "3 target child, other word": 44.7,
+   "unclear who spoke": 0.0
+  },
+  "12-18": {
+   "ok": 23.8,
+   "1 adult": 25.3,
+   "1 media": 1.8,
+   "2 other child": 7.0,
+   "3 no speech": 0.4,
+   "3 target child, other word": 41.6,
+   "unclear who spoke": 0.0
+  },
+  "18-22": {
+   "ok": 30.1,
+   "1 adult": 22.2,
+   "1 media": 1.8,
+   "2 other child": 6.2,
+   "3 no speech": 0.4,
+   "3 target child, other word": 39.3,
+   "unclear who spoke": 0.0
+  },
+  "22-26": {
+   "ok": 38.7,
+   "1 adult": 17.6,
+   "1 media": 1.6,
+   "2 other child": 6.1,
+   "3 no speech": 0.3,
+   "3 target child, other word": 35.7,
+   "unclear who spoke": 0.0
+  },
+  "26-30": {
+   "ok": 51.4,
+   "1 adult": 15.5,
+   "1 media": 0.7,
+   "2 other child": 3.5,
+   "3 no speech": 0.2,
+   "3 target child, other word": 28.7,
+   "unclear who spoke": 0.0
+  },
+  "30+": {
+   "ok": 63.6,
+   "1 adult": 13.5,
+   "1 media": 0.5,
+   "2 other child": 3.2,
+   "3 no speech": 0.2,
+   "3 target child, other word": 19.0,
+   "unclear who spoke": 0.0
+  },
+  "all": {
+   "ok": 42.2,
+   "1 adult": 19.0,
+   "1 media": 1.3,
+   "2 other child": 5.1,
+   "3 no speech": 0.3,
+   "3 target child, other word": 32.1,
+   "unclear who spoke": 0.0
+  }
+ },
+ "speaker_by_accept_said": {
+  "accepted|NO": {
+   "ADULT_F": 2,
+   "ADULT_M": 0,
+   "MEDIA": 0,
+   "NONE": 0,
+   "OTHER_CHILD": 0,
+   "TARGET_CHILD": 2,
+   "UNCLEAR": 0
+  },
+  "accepted|UNCLEAR": {
+   "ADULT_F": 0,
+   "ADULT_M": 0,
+   "MEDIA": 0,
+   "NONE": 0,
+   "OTHER_CHILD": 0,
+   "TARGET_CHILD": 2458,
+   "UNCLEAR": 0
+  },
+  "accepted|YES": {
+   "ADULT_F": 219,
+   "ADULT_M": 68,
+   "MEDIA": 4,
+   "NONE": 9,
+   "OTHER_CHILD": 3,
+   "TARGET_CHILD": 773762,
+   "UNCLEAR": 0
+  },
+  "rejected|NO": {
+   "ADULT_F": 42257,
+   "ADULT_M": 13220,
+   "MEDIA": 6228,
+   "NONE": 5519,
+   "OTHER_CHILD": 20309,
+   "TARGET_CHILD": 571791,
+   "UNCLEAR": 88
+  },
+  "rejected|UNCLEAR": {
+   "ADULT_F": 350,
+   "ADULT_M": 148,
+   "MEDIA": 107,
+   "NONE": 0,
+   "OTHER_CHILD": 911,
+   "TARGET_CHILD": 18544,
+   "UNCLEAR": 14
+  },
+  "rejected|YES": {
+   "ADULT_F": 228527,
+   "ADULT_M": 64320,
+   "MEDIA": 16919,
+   "NONE": 10,
+   "OTHER_CHILD": 73205,
+   "TARGET_CHILD": 38,
+   "UNCLEAR": 0
+  }
+ },
+ "by_child": {
+  "all ages": {
+   "children": 40,
+   "min_words": 1000,
+   "accepted_pct_min_q1_med_q3_max": [
+    6.3,
+    19.9,
+    33.8,
+    43.1,
+    64.6
+   ]
+  },
+  "18+": {
+   "children": 37,
+   "min_words": 1000,
+   "accepted_pct_min_q1_med_q3_max": [
+    6.4,
+    28.3,
+    36.6,
+    48.3,
+    64.6
+   ]
+  },
+  "<12": {
+   "children": 21,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    1.9,
+    6.8,
+    13.3,
+    22.6,
+    40.4
+   ]
+  },
+  "12-18": {
+   "children": 40,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    5.2,
+    9.3,
+    15.8,
+    27.0,
+    44.5
+   ]
+  },
+  "18-22": {
+   "children": 38,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    6.2,
+    17.6,
+    26.2,
+    33.9,
+    46.7
+   ]
+  },
+  "22-26": {
+   "children": 30,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    6.2,
+    29.0,
+    37.9,
+    46.7,
+    63.7
+   ]
+  },
+  "26-30": {
+   "children": 20,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    15.4,
+    35.0,
+    45.0,
+    53.6,
+    66.4
+   ]
+  },
+  "30+": {
+   "children": 16,
+   "min_words": 500,
+   "accepted_pct_min_q1_med_q3_max": [
+    18.9,
+    53.5,
+    63.3,
+    66.4,
+    75.0
+   ]
+  }
+ },
+ "boot95_children": {
+  "overall": [
+   34.6,
+   49.0
+  ],
+  "18+": [
+   39.6,
+   54.2
+  ],
+  "<12": [
+   11.0,
+   26.5
+  ],
+  "12-18": [
+   18.6,
+   27.7
+  ],
+  "18-22": [
+   27.0,
+   32.7
+  ],
+  "22-26": [
+   34.5,
+   43.4
+  ],
+  "26-30": [
+   43.8,
+   56.8
+  ],
+  "30+": [
+   58.7,
+   66.8
+  ]
+ },
+ "repeats": {
+  "relabel check (2026.1, 18+)": {
+   "n": 800,
+   "same_decision_pct": 91.6,
+   "kappa": 0.814,
+   "identical_score_pct": 62.5,
+   "accepted_pct_earlier": 33.5,
+   "accepted_pct_full": 35.1,
+   "abs_diff_gt30_pct": 8.8
+  },
+  "smoke test (new recordings)": {
+   "n": 1600,
+   "same_decision_pct": 91.7,
+   "kappa": 0.811,
+   "identical_score_pct": 56.2,
+   "accepted_pct_earlier": 67.9,
+   "accepted_pct_full": 66.8,
+   "abs_diff_gt30_pct": 9.0
+  }
+ }
+}

@@ -1488,6 +1488,10 @@ judge hears the target child vocalising but not saying the transcribed word. Adu
 19%, another child for 5%, media for 1%, silence for 0.3%.** These are the judge's decisions,
 not human codes; the judge has been checked against a human on 75 clips so far (below).
 
+![Accepted share by age, and why words are rejected](full_pass_by_age.png)
+
+*Figure from `42_full_pass_figure.py`, which reads `full_pass_summary.json` (aggregates only).*
+
 **The run.** 229,896 calls, 14 failed; 1,839,032 of 1,839,064 words judged (32 not, 0.002%);
 24,602 recordings, 51 children; $3,368.72 ($1,917.11 for the 2026.1 part, $1,451.61 for the new
 recordings; estimate $3,402, caps $3,743). About 10,000 words per minute; 3.5 h end to end,
