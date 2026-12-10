@@ -1429,7 +1429,8 @@ and rounded birth date.
 *Drafted with Claude Fable 5.2; not yet reviewed by a human.*
 
 **Status: the full pass (all ages, 1,839,064 words, estimate $3,400) was launched at 14:24 on
-2026-12-09 after the tests and smoke runs below passed. Results will be added here when it ends.**
+2026-12-09 after the tests and smoke runs below passed. It ended at 17:55 the same day; results
+are in the next section.**
 
 **Where things live.**
 - *Annotations.* The lab guide (`bv-annotations/docs/gemini-annotation.md`, section 5) puts a
@@ -1475,3 +1476,108 @@ words, cap $2,130); then, once the audio extraction reports 9,038 files and no f
 the new recordings (792,578 words, cap $1,613). Four shard processes of 48 calls each, one retry
 pass for failed words, then consolidation to parquet. In its first 5 minutes: 10,600 words per
 minute, no failed calls, $1.83 per 1,000. `full_pass_progress.py` prints counts.
+
+## Full judge pass over 2026.2: results (`41_full_pass_summary.py`, 2026-12-09)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line: the judge accepts 42% of the 1.84 million child-labelled words in 2026.2 as the
+target child saying that word (48% at 18 months and over, 64% at 30 months and over, 19% under
+12 months). The largest reason for rejection is not another speaker: in 32% of all words the
+judge hears the target child vocalising but not saying the transcribed word. Adults account for
+19%, another child for 5%, media for 1%, silence for 0.3%.** These are the judge's decisions,
+not human codes; the judge has been checked against a human on 75 clips so far (below).
+
+**The run.** 229,896 calls, 14 failed; 1,839,032 of 1,839,064 words judged (32 not, 0.002%);
+24,602 recordings, 51 children; $3,368.72 ($1,917.11 for the 2026.1 part, $1,451.61 for the new
+recordings; estimate $3,402, caps $3,743). About 10,000 words per minute; 3.5 h end to end,
+28 min of it waiting for the audio extraction (9,038 of 9,038 files, no failures). Every check
+in `41_full_pass_summary.py` passes: one row per word, parquet and frame hold the same words,
+scores in 0-100, decision equals score >= 50.
+
+**Accepted share by age.** Scores are close to all-or-none: 1.9% lie between 21 and 79. The
+interval resamples children. "Across children" is the spread of each child's own share (children
+with 500 or more judged words in the band).
+
+| Age (months) | Words | Children | Accepted | 95% interval | Across children: min, quartiles, max |
+|---|---|---|---|---|---|
+| under 12 | 65,505 | 30 | 19.0% | 11-27% | 2, 7, 13, 23, 40 |
+| 12-18 | 366,052 | 43 | 23.8% | 19-28% | 5, 9, 16, 27, 45 |
+| 18-22 | 346,931 | 39 | 30.1% | 27-33% | 6, 18, 26, 34, 47 |
+| 22-26 | 330,321 | 34 | 38.7% | 35-43% | 6, 29, 38, 47, 64 |
+| 26-30 | 161,543 | 22 | 51.4% | 44-57% | 15, 35, 45, 54, 66 |
+| 30 and over | 568,670 | 16 | 63.6% | 59-67% | 19, 54, 63, 66, 75 |
+| all | 1,839,032 | 51 | 42.2% | 35-49% | 6, 20, 34, 43, 65 |
+| 18 and over | 1,407,465 | 41 | 48.1% | 40-54% | 6, 28, 37, 48, 65 |
+
+- 776,527 words are accepted, 39% of all 1,971,226 key-child tokens in the two tables (132,194
+  of those are outside the frame: not alphabetic, no times, or longer than 3 s).
+- The pooled share is above the median child's: children with more words tend to have higher
+  shares.
+- 2026.1 part 38.1%, new recordings 47.7%. Within an age band the two differ by 3 to 8 points in
+  both directions (new higher at 12-18, 18-22 and 30+; lower at 22-26 and 26-30), and the new
+  recordings have 4 to 13 children per band. That is the size of the child-to-child spread, so
+  there is no sign of a release effect.
+- The 18+ figure matches the estimate from the 1,200-word relabel check (48% of kept words).
+
+**Why words are rejected** (% of judged words; one class per word, from the speaker the judge
+reports hearing). Numbers 1-3 are the three problems in the mission statement.
+
+| Age | Accepted | 1. adult | 1. media | 2. other child | 3. no speech | 3. target child, not that word |
+|---|---|---|---|---|---|---|
+| under 12 | 19.0 | 28.7 | 1.8 | 5.4 | 0.4 | 44.7 |
+| 12-18 | 23.8 | 25.3 | 1.8 | 7.0 | 0.4 | 41.6 |
+| 18-22 | 30.1 | 22.2 | 1.8 | 6.2 | 0.4 | 39.3 |
+| 22-26 | 38.7 | 17.6 | 1.6 | 6.1 | 0.3 | 35.7 |
+| 26-30 | 51.4 | 15.5 | 0.7 | 3.5 | 0.2 | 28.7 |
+| 30 and over | 63.6 | 13.5 | 0.5 | 3.2 | 0.2 | 19.0 |
+| all | 42.2 | 19.0 | 1.3 | 5.1 | 0.3 | 32.1 |
+
+- **Not from a child (problem 1): 20%.** Adult women are 271,134 of the rejected words, men
+  77,688, media 23,254.
+- **Another child (problem 2): 5%.** 94,425 words.
+- **The target child, but not that word (problem 3): 32%.** 590,373 words where the judge hears
+  the target child; in 571,791 of them it says the word was not said. The human coder saw the
+  same thing in batch 4 at 18+ (40% "target child but not that word", 45 clips). True silence
+  is rare (5,529 words). So the usual hallucination is a word written over a real child
+  vocalisation, and voice-type or speaker-identity methods cannot remove it.
+- When the judge hears an adult, another child or media, it says the word *was* said in 82% of
+  cases (382,971 of 466,501): those are real words given to the wrong speaker.
+- The speaker was "unclear" for 102 words.
+
+**Repeatability.** Two earlier runs judged some of the same words in different groups of 8.
+
+| Earlier run | Words | Same decision | Kappa | Identical score | Scores more than 30 apart |
+|---|---|---|---|---|---|
+| relabel check, 2026.1, 18+ | 800 | 91.6% | 0.81 | 62.5% | 8.8% |
+| smoke test, new recordings | 1,600 | 91.7% | 0.81 | 56.2% | 9.0% |
+
+About 8% of decisions flip when the same word is judged again with different neighbours (94%
+agreed when the request was the same). The accepted share moves by 1 to 2 points. This bounds
+how well any single pass can match a human word by word.
+
+**How this relates to the human codes.** Against a coder the judge at 50 had precision 0.87 and
+recall 0.87 at 18+ (45 unfiltered clips, 18 children), and 60% of the words it accepted at
+12-18 months were true (30 clips). On those samples the coder found 33% [21%, 48%] of 18+ words
+true; the judge's 48% here is token-weighted over the whole release and the batch was not, so
+the two are not directly comparable. Emma's full batch 4 codes are the next check, and no human
+has coded a word from the new recordings.
+
+**Private outputs on ccn2** (`judge/full_2026_2/`).
+- `argon_k8_2026.1.parquet`, `argon_k8_new.parquet`: one row per word (ids, times, word, score,
+  decision, heard speaker, word said, model), with `usage_*.json` and the raw jsonl checkpoints.
+- `summary.json`: the numbers above.
+- `handoff_vocab/tokens_2026.2_judged.csv` (mode 600): every token of both transcript tables,
+  12,575,011 rows, one per (video_id, token_id), with speaker, spaCy text, lemma and punctuation
+  flag, part, and the judge's score, heard speaker and word-said for the 1,839,032 judged words.
+  Speaker values are FEM, KCHI, MAL, OCH, unknown. For the vocabulary estimator.
+- `handoff_vocab/kchi_by_child_month.csv` (mode 600): 755 child-by-month rows: words in frame,
+  judged, accepted, and rejected words by heard speaker.
+
+**Not done.**
+- The layer is not in the release tree (`2026.2/outputs/annotations/child_speech/`): that needs
+  write access from the tree's owner.
+- No second pass, so reliability rests on the 2,400 repeated words above.
+- Under 18 months the judge's accepted words were 60% true on 30 clips; treat those bands as
+  unvalidated.
+- The 74 GB working audio copy is still on `/data2`.
