@@ -1,0 +1,93 @@
+{
+  "made": "2026-12-10",
+  "release": "BabyView 2026.2 (2026.1 recordings with corrected speaker labels, plus new recordings)",
+  "script": "docs/babyview/47_verb_export_v2.py",
+  "judge": "annotations/child_speech (gemini-4-argon, one pass)",
+  "cutoffs": [
+    50,
+    90
+  ],
+  "sources": {
+    "merged_transcripts_parsed_2026.1.csv": "dc5e21c2fe807232770377dd6d75987b",
+    "merged_transcripts_parsed.csv": "47c1120f724aa3ea6971c84128e5f920",
+    "child_speech_2026.2.parquet": "9ed734e9c27c1a590313e1934925657a"
+  },
+  "n_children": 24,
+  "n_child_months": 521,
+  "n_recordings": 20332,
+  "hours_lb": 3246.8,
+  "n_child_tokens_labelled": 1683293,
+  "n_child_tokens_judged": 1573274,
+  "n_child_tokens_acc50": 706516,
+  "n_child_verb_tokens_whitelist_labelled": 314920,
+  "n_child_verb_tokens_whitelist_acc50": 128993,
+  "n_child_verb_tokens_whitelist_acc90": 109119,
+  "by_part": {
+    "2026.1": {
+      "labelled": 927941,
+      "verb_labelled": 170698,
+      "verb_acc50": 63290
+    },
+    "new": {
+      "labelled": 755352,
+      "verb_labelled": 144222,
+      "verb_acc50": 65703
+    }
+  },
+  "comparison_with_first_export": {
+    "first_export": {
+      "n_child_tokens": 902201,
+      "n_child_verb_tokens_whitelist": 168273
+    },
+    "here_2026_1_recordings_same_23_children": {
+      "n_child_tokens": 915429,
+      "n_child_verb_tokens_whitelist": 168389
+    }
+  },
+  "rows": {
+    "child_verb_counts.csv": 39616,
+    "child_verb_forms.csv": 28522,
+    "child_totals.csv": 521,
+    "rejected_verb_counts.csv": 46504,
+    "input_verb_counts.csv": 19111
+  },
+  "leak_floor_12_months_and_under": {
+    "children_with_an_hour_or_more": 22,
+    "hours": 411.4,
+    "accepted_verb_tokens_per_hour_pooled": 7.66,
+    "labelled_verb_tokens_per_hour_pooled": 41.21,
+    "accepted_per_hour_by_child_min_quartiles_max": [
+      0.0,
+      0.45,
+      6.81,
+      14.0,
+      31.3
+    ],
+    "labelled_per_hour_by_child_min_quartiles_max": [
+      11.19,
+      21.75,
+      42.58,
+      49.87,
+      94.86
+    ]
+  },
+  "paired_administrations": {
+    "ws_administrations": 73,
+    "children": 22,
+    "window": "months of age within 2 of the administration's",
+    "with_500_or_more": 31,
+    "with_1000_or_more": 22,
+    "with_2000_or_more": 9,
+    "children_with_a_1000_administration": 11
+  },
+  "part_of_speech_used": true,
+  "notes": [
+    "n_labelled = tokens labelled as the key child (corrected labels); n_judged = of those, tokens the judge scored; n_acc50 / n_acc90 = scored at least 50 / 90",
+    "n_rec_acc50 = distinct recordings with at least one token scored 50 or more",
+    "rejected_verb_counts.heard = who the judge heard for tokens scored under 50",
+    "hours_lb = sum over recordings of the last word's end time (a lower bound), all speakers; n_recordings counts recordings with any word, n_recordings_child those with a child-labelled word",
+    "multi_child_home = 1 if a tenth or more of child speech in the pilot 2 voice-type rerun is another child (2026.1 recordings); blank if the child was not in that pilot",
+    "bv13 is in the key but was not in the first export (no date of birth in demogs.csv); its age here uses the registry's rounded date of birth",
+    "human validation of the judge covers 18 months and over, 2026.1 recordings only"
+  ]
+}

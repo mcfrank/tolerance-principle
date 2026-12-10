@@ -1757,8 +1757,9 @@ word, but only 5 accepted clips come from single-token types.
 *Drafted with Claude Fable 5.2; not yet reviewed by a human.*
 
 **Bottom line.** The second verb export is made (aggregates only, same pseudonyms as the
-first). It is on ccn2 in `export_v2/` and in the local, git-ignored `data/babyview/v2/`; it is
-**not committed**, because `docs/HANDOFF.md` leaves that to the data owner. Judging cuts the verb "leak" at 12 months and under from 41 to 8
+first). It is on ccn2 in `export_v2/` and committed here in `data/babyview/v2/` (Mike approved
+committing the aggregate files on 2026-12-10; the folder is git-ignored, so they were added by
+name). Judging cuts the verb "leak" at 12 months and under from 41 to 8
 tokens per hour, not to zero.
 
 - **Size.** 24 children, 521 child-months, 20,332 recordings, 3,247 hours (lower bound).
