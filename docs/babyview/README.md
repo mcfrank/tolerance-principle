@@ -1584,9 +1584,24 @@ has coded a word from the new recordings.
   judged, accepted, and rejected words by heard speaker.
 
 **Not done.**
-- The layer is not in the release tree (`2026.2/outputs/annotations/child_speech/`): that needs
-  write access from the tree's owner.
 - No second pass, so reliability rests on the 2,400 repeated words above.
 - Under 18 months the judge's accepted words were 60% true on 30 clips; treat those bands as
   unvalidated.
 - The 74 GB working audio copy is still on `/data2`.
+
+**Landed in the release tree (`43_land_child_speech_2026_2.py`, 2026-12-09).** With write access
+from the tree's owner, the layer is in `/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/`:
+- `child_speech_2026.2.parquet` (1,839,064 rows, both parts, a `part` column, keys first),
+  `usage_child_speech_2026.2.json`, a README (source: `bv-annotations/child_speech/README_release_2026.2.md`),
+  and `raw/` with the 8 per-word checkpoints, 8 per-call logs, the two frames and their counts,
+  per-part usage, and `source_transcripts.json`. 26 files, 338 MB, all real files (no links).
+- 26 rows added to `outputs/MANIFEST.tsv`; every `outputs/` row matches its file's size and md5.
+  One bullet added to the tree's `outputs/README.md` and its manifest row refreshed.
+- The landed parquet reads back with the same counts (1,839,032 judged, 776,527 accepted, no
+  duplicate keys, every recording in the release index).
+- 2026.2 has no transcript layer in the tree yet. The layer's README names the two working
+  tables it joins to and their md5s. The relabelled 2026.1 table has exactly the released 2026.1
+  table's 8,301,063 `(video_id, token_id)` keys and tokens; 2.9% of speaker labels differ.
+- Not landed: the vocabulary hand-off tables (private to that project) and the summary by child.
+- The release index has 51 subject ids; the tree's README says 50 children.
+
