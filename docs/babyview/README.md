@@ -1842,3 +1842,59 @@ any AUC against these codes. The 12-18 clips are judge-accepted words, at most 7
 thirds rest on 21 clips and are not child-weighted. The home split itself comes from the
 other-child share per child, so "home" and the recording share are not independent. No
 recordings new in 2026.2 are in the coded set.
+
+## Loudness pilot: is the wearer louder than a sibling? (`49_loudness_pilot.py`, 2026-12-10)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line: yes, by about 8 dB, and level tells the target child from another child about
+as well as the pooled transcript signals do (AUC 0.76). It is a real and independent cue, but
+on its own, or added to the recording signal, it does not make sibling homes usable at 12-18
+months by filtering.**
+
+**What was measured.** For all 726 word clips the first coder has coded (batches 1, 2 and 4;
+509 recordings, 23 children), the word's level in the source recording, against that
+recording's own noise floor, adult-labelled words and child-labelled words. "Peak" is the
+loudest 60 ms within 0.1 s of the word, so that timing error in the transcript matters less.
+No model, no listening, no spend.
+
+| who the coder heard | clips | peak above noise floor (median, dB) | peak above the recording's adult words (dB) | share of the recording's words that are quieter |
+|---|---|---|---|---|
+| target child | 553 | 35.8 | +5.4 | 76% |
+| a child, unsure which | 25 | 32.1 | +3.7 | 66% |
+| other child | 81 | 27.4 | -0.5 | 43% |
+| adult | 55 | 34.3 | +3.0 | 66% |
+
+- **Target child against another child:** AUC 0.76 [0.70, 0.81] for peak above the noise floor
+  (553 against 81 clips); 0.76 in multi-child homes alone, 0.77 under 18 months, 0.71 at 18
+  months and over. It holds within children: 0.61 to 0.80 in each of the nine children with
+  three or more clips of each kind.
+- **It does not separate the target child from adults** (AUC 0.53). Adults are loud and often
+  close; the judge already handles them.
+- **Without any human code** the same pattern shows: key-child-labelled words sit a median
+  6.3 dB above adult words in single-child homes and 4.5 dB in multi-child homes, as expected
+  if some of the "key child" words in those homes come from further away.
+
+**Words the judge accepts at 12-18 months (batch 4, 100 clips).**
+
+| | all homes (100, 58% true) | multi-child homes (63, 43% true) |
+|---|---|---|
+| AUC for "not the target child", level above adult words | 0.81 | 0.79 |
+| AUC for "wrong", level above adult words | 0.71 | 0.70 |
+| AUC for "wrong", recording's other-child share (previous section) | 0.72 | 0.68 |
+| AUC for "wrong", both (mean rank with level above the noise floor) | 0.74 | 0.73 |
+| true in the quietest, middle and loudest third | 33%, 64%, 76% | 24%, 48%, 57% (by level above the noise floor) |
+
+- **Why "wrong" is harder than "not the target child":** of the 42 wrong accepted words, 14
+  are another child, 15 a child the coder could not place, and 12 the target child saying
+  something else, which loudness cannot catch.
+- **The loudest third in multi-child homes is still about half wrong** (12 of 21 true), against
+  84% true in single-child homes with no filter. The base rate in these homes is too poor for
+  a cue of this strength to rescue.
+- **At 18 months and over there is little to gain:** 13 wrong among 100 accepted, 6 of them
+  another or unplaced child.
+
+**Limits.** A crude level measure: no correction for the camera's gain control, for overlap
+with adult speech, or for how loud different kinds of sound are (vocalisations are about 5 dB
+quieter than words). One coder; coders agree poorly at 12-18 months. The other-child clips are
+concentrated (24 of 81 from one child). Thirds rest on 21 to 34 clips.
