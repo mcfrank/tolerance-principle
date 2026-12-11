@@ -1786,3 +1786,59 @@ tokens per hour, not to zero.
   or recording id.
 - **Not done.** No export for the 27 children outside the key (they have no pseudonyms and no
   CDIs). The proposed listening batch on accepted verb tokens has not been drawn.
+
+## Second child in the recording: a first look at pooled signals (`48_second_child_signal.py`, 2026-12-10)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line: pooling the existing signals over a recording does detect a second child, but
+mostly by re-finding which homes have one. Inside sibling homes it is too weak, and the sibling
+is in too many recordings, for a recording-level filter to fix the 12-18 month problem.**
+
+**What the new transcript table has.** The 2026.2 table added to the release tree on 2026-12-10
+(12.65M words, 25,250 recordings) has, per word, a voice type (key child 16%, other child 6%,
+woman 51%, man 14%, unknown 14%) and a diarization speaker id. The speaker ids are cluster
+labels within a recording (23 distinct labels in the whole table; 5% of words have none); they
+do not say who a cluster is across recordings. The two do not line up well: 76% of words carry
+their cluster's majority voice type, and 34% of recordings have two or more clusters that are
+mostly key child. All 1.84M words of the judged layer join to this table by recording and token
+id.
+
+**Signals tested**, each for the whole recording, for the minute each side of a word, and for
+the word's speaker cluster (always leaving the word itself out): other-child share of
+child-voiced words; how child-voiced words split across clusters; the judge's "heard another
+child" share and reject rate; share of child-labelled words in utterances of four or more
+words. A composite is the mean rank of five of them, chosen beforehand. Truth is the first
+coder's batch 4 codes (377 clips, 350 recordings, 23 children, 12 in multi-child homes).
+
+| question (AUC, 0.5 = chance) | other-child share, recording | judge heard another child, cluster | cluster split | composite |
+|---|---|---|---|---|
+| coder heard another child in the clip, yes (17 of 377) | 0.86 | 0.79 | 0.64 | 0.86 |
+| same, yes or unsure (33 of 377) | 0.75 | 0.69 | 0.66 | 0.78 |
+| same, multi-child homes only (28 of 192) | 0.67 | 0.65 | 0.65 | 0.73 |
+| accepted word at 12-18 months is wrong (42 of 100) | 0.72 | 0.75 | 0.62 | 0.75 |
+| same, multi-child homes only (36 of 63) | 0.68 | 0.71 | 0.58 | 0.69 |
+| accepted word at 18+ months is wrong (13 of 100) | 0.71 | 0.62 | 0.66 | 0.69 |
+
+- **Most of the signal is the home.** For accepted words at 12-18 months, knowing only whether
+  the home is multi-child gives AUC 0.70. Single-child homes: 31 of 37 accepted words are true
+  (84%); multi-child homes: 27 of 63 (43%).
+- **Inside multi-child homes the cleanest third is still poor.** By third of the composite,
+  12-18 months: 13 of 21 true (62%), 8 of 21 (38%), 6 of 21 (29%). At 18+ months: 13 of 14,
+  11 of 14, 10 of 15.
+- **A recording rule keeps little.** At 12-18 months in multi-child homes the median accepted
+  word is in a recording where 29% of child-voiced words are labelled other child; 19% of
+  accepted words are in recordings at 10% or less and 37% at 20% or less (246 accepted words
+  from the random pool, 12 children). In single-child homes 91% are at 10% or less.
+- **As a rule over all homes** ("other-child share of the recording at most 10%"): keeps 46 of
+  100 accepted clips at 12-18 months, 78% true, against 41% of those dropped. 32 of the 46 are
+  from single-child homes.
+- **Diarization clusters add little** as they stand: pooling the judge within a cluster is no
+  better than pooling it over the recording, and the cluster split is the weakest signal.
+- **The minute around the word is no better than the whole recording.**
+
+**Limits.** One coder; the two coders agreed poorly at 12-18 months (kappa 0.29), which caps
+any AUC against these codes. The 12-18 clips are judge-accepted words, at most 7 per child, so
+thirds rest on 21 clips and are not child-weighted. The home split itself comes from the
+other-child share per child, so "home" and the recording share are not independent. No
+recordings new in 2026.2 are in the coded set.
