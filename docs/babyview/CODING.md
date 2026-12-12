@@ -114,3 +114,36 @@ The second coder works in the `second_coder_sheet` Google Sheet, which holds onl
 marked for double coding: tabs `batch1` (51 rows), `batch2` (27), `batch4_clips` (75) and
 `batch4_windows` (8). Follow the instructions above for each batch. Don't look at the first
 coder's sheets.
+
+## Batch 5: one word per clip (added 2026-12-11)
+
+*This section drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+661 clips, `h001.flac` to `h661.flac`, in one sheet. Each clip is one word from the transcript
+with 5 s of context on each side. Judge only the target window (`target_start_s` to
+`target_end_s`); use the rest to compare voices. It is coded like the batch 4 clips, with one
+new column and without `other_child_in_clip`.
+
+1. **`speaker`**: who is talking during the target window? `CHI`, `OTHER_CHILD`, `ADULT_F`,
+   `ADULT_M`, `OVERLAP_CHI_ADULT`, `OVERLAP_CHI_OTHER_CHILD`, `MEDIA`, `NONE`, `UNCLEAR`, or
+   `CHILD_UNSURE` (a child, but you can't tell which). Don't guess.
+2. **`speech_type`** (only if the target child is talking): `WORD`, `BABBLE`, `VOCAL` or
+   `UNCLEAR`. Code steps 1 and 2 **before** you look at `asr_word`.
+3. **`word_match`**: now read `asr_word`. `MATCH` (that word was said), `PARTIAL` (the same
+   word in a child's pronunciation, for example "dat" for "that"), `NO_MATCH` (a different
+   word, even one that sounds similar, or no word), or `UNCLEAR`. Judge whoever spoke. A few
+   rows have two words in `asr_word` (for example "ice cream"); treat them as one item.
+4. **`repeats_adult`** (new): fill this only when the target child said the word (`MATCH` or
+   `PARTIAL`). `YES` if an adult says the same word earlier in the clip, in the few seconds
+   before the child does; otherwise `NO`.
+
+Put your initials in `coder`. The first coder works in `coding_sheet_batch5`. The second coder
+works in `coding_sheet_batch5_second`, which holds only the 100 rows marked for double coding.
+Don't look at each other's sheets.
+
+**On Drive:** FLAC sound files in 30 zips (`batch5_clips_part01of30` to `part30of30`), which
+unzip to one `clips/` folder. On ccn2 the same clips are WAV files in `listening/batch5/`. The
+data rules are the same as before.
+
+This is the largest batch so far (about two hours of audio). It can be done in several
+sittings; please note roughly how long it takes.

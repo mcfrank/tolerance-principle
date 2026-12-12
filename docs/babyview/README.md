@@ -1898,3 +1898,52 @@ No model, no listening, no spend.
 with adult speech, or for how loud different kinds of sound are (vocalisations are about 5 dB
 quieter than words). One coder; coders agree poorly at 12-18 months. The other-child clips are
 concentrated (24 of 81 from one child). Thirds rest on 21 to 34 clips.
+
+## Batch 5 drawn: rarely accepted words, for the vocab-correct project (`50_handcheck_batch.py`, 2026-12-11)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** 661 clips are drawn and were uploaded to the Stanford Drive folder on
+2026-12-11 (30 FLAC zips, 115 MB, checksums matched before upload). Not coded yet.
+
+**Why.** The vocab-correct project's estimate of total vocabulary turns on words with only one
+or two judge-accepted tokens. It asked (Mike approved, 2026-12-11) whether the target child
+really said them, for six children in single-child homes: the three lowest- and three
+highest-scoring at their last CDI. Its sample is 578 child x month x lemma rows, 661 accepted
+tokens: 378 of words not on the CDI form, 163 of checklist words the parent ticked, 120 of
+checklist words the parent did not tick. Existing codes cannot answer this: 25 accepted clips
+of rarely used words, 21 true.
+
+**How the tokens were found.** The vocab-correct token table has no recording or token ids. The
+script rebuilds its row filter on the hand-off table it was made from (11,616,033 rows; speaker,
+word, lemma and score equal row by row), then re-runs the vocab-correct export rule with ids
+kept. Every sample row has exactly its stated number of accepted tokens (578 of 578 rows, 661
+tokens). Times come from the released child_speech layer.
+
+| | |
+|---|---|
+| clips | 661, from 487 recordings; 391 in 2026.1 recordings and 270 in recordings new in 2026.2 |
+| child's age at the token | 12 to 32 months, median 24; 61 clips under 18 months |
+| judge score 90 or more | 77% |
+| two-word tokens ("ice cream" kind) | 2 |
+| double-coded | 100 (61 off-form, 19 ticked, 20 unticked) |
+| audio | 117 minutes; each clip is the word with 5 s each side |
+
+**Coding.** As batch 4's clips (speaker, speech type, word match), without "another child in
+the clip" and with one new column, `repeats_adult`: for words the target child said, whether an
+adult says the same word in the few seconds before. Rows are in random order and the sheet has
+no group columns, so coders are blind to score group and word group; they do see the
+transcript's word, as in every batch. Sheets on Drive: `coding_sheet_batch5` (all rows) and
+`coding_sheet_batch5_second` (the 100 double-coded rows). Instructions are in `CODING.md` and
+the Drive instructions document.
+
+**What goes back to vocab-correct** (aggregates only): verdict counts (target child said the
+word; target child said something else; another speaker; unclear) by score group x word group x
+one or two tokens, lemmas with at least one confirmed token, and margins by age band (12-17,
+18-23, 24-29, 30+ months; 61, 247, 292 and 61 clips) x word group and x score group. The
+private key on ccn2 (`listening/batch5/key.csv`) keeps each clip's sample row, so other cuts
+need no recoding.
+
+**Limits.** These are the first coded clips from recordings new in 2026.2. Under 18 months the
+two coders agreed poorly in batch 4, and only 61 clips fall there. The sample is six children
+in single-child homes and says nothing about homes with siblings.
