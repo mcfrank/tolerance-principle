@@ -1947,3 +1947,65 @@ need no recoding.
 **Limits.** These are the first coded clips from recordings new in 2026.2. Under 18 months the
 two coders agreed poorly in batch 4, and only 61 clips fall there. The sample is six children
 in single-child homes and says nothing about homes with siblings.
+
+## Per-recording word counts for the input paper (`51_recording_export.py`, 2026-12-15)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** One row per recording for the 34 children with a CDI: 22,748 recordings,
+3,639 hours, 1,697 adult-labelled words per hour of video. The file is on ccn2
+(`rec_export/recordings.csv`, private). It is not in this repository and must not be.
+
+**Why.** The input paper (standard_model_2) measures input as adult words per hour of video
+and is being rebuilt on 2026.2. It asked for counts by voice-type label per recording, with
+the judge's verdict on child-labelled words, under its own rule: alphabetic words with ASR
+score 0.3 or more.
+
+**Columns.** `child_id` (vocab-correct's pseudonyms), `rec` (random running number within
+child), `age_months`, `minutes`, `percent_english`, `part`, `date_inferred`, `has_transcript`,
+`n_fem`, `n_mal`, `n_och`, `n_unknown`, `n_kchi`, `n_kchi_accepted` (judge score 50 or more),
+`n_kchi_adult` (score under 50, judge heard a woman or man), `n_kchi_unjudged`. No recording
+ids, dates, start times, file names or subject numbers.
+
+**How it was built.**
+- Recordings: every row of the 2026.2 release index for these children. Duration, date, birth
+  date, percent English and release membership come from the registry snapshot shipped with
+  the release.
+- Words: the release transcript table, with the judge's score and heard speaker joined from
+  the hand-off table by recording and token. Labels agree on every shared row.
+- Age: registry recording date minus registry birth date, in months of 30.4375 days. For the
+  30 children with a birth date in `demogs.csv` it equals the age vocab-correct used. For the
+  other 4 the registry has a birth date; vocab-correct had estimated one, and the registry age
+  differs from that estimate by -2, 2, 3 and 17 days.
+
+| | |
+|---|---|
+| recordings | 22,748 (13,806 in 2026.1, 8,942 new); 25 to 2,490 per child, median 412 |
+| with a transcript | 22,701 |
+| hours of video | 3,639; 3,462 for the 32 children at 80% English or more |
+| age | 5.7 to 52.4 months, median 19.8 |
+| words counted, of all transcript rows | 77%: woman 83%, man 75%, key child 70%, other child 66%, unknown 69% |
+| adult-labelled words | 4,989,946 woman + 1,183,490 man |
+| child-labelled words | 1,280,081: 46% accepted, 16% heard as an adult (210,106), 9% unjudged |
+| other-child and unknown | 423,403 and 1,137,742 |
+
+**Things a user of the file should know.**
+- The ASR score rule drops child words more often than adult words (70% kept against 83%).
+- Moving the child-labelled words the judge heard as an adult would add 3.4% to adult words.
+- 210 recordings have a transcript in the release table but were never judged: they were not
+  in the hand-off table. Their child-labelled words are all unjudged. In all, 351 recordings
+  have child-labelled words and no judged one.
+- 47 recordings have no transcript; their counts are zero and `has_transcript` is 0.
+- The registry date is marked as inferred for 4,069 recordings (18%, all 34 children).
+- For 4 recordings the registry date and the date in the recording id differ by a year; the
+  registry date is used. One recording has no registry date or duration; both are left blank.
+
+**Adult-labelled words that were really the target child's.** There is little evidence, and
+none under 18 months. In the 40 coded ten-second windows of batch 4 (18 months and over), 344
+listed words carry an adult label; the coder ticked 6 as the target child's (1.7%; 0.9%
+weighted to all windows). All 6 carry the woman label and sit in 4 windows. With the ASR score
+rule it is 3 of 299 (1.0%; 0.5% weighted). By age band (adult-labelled, ticked): 105 and 0
+(18-22 months), 69 and 1, 93 and 5, 77 and 0 (30+), so the windows cannot show an age trend.
+In batch 1, none of the 20 woman-labelled control clips was coded as the target child. The
+judge accepted 1 to 2% of 300 adult-labelled control words in the pilot. No listening batch
+has sampled adult-labelled words under 18 months.
