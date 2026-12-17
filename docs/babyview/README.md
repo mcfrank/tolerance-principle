@@ -1904,7 +1904,8 @@ concentrated (24 of 81 from one child). Thirds rest on 21 to 34 clips.
 *Drafted with Claude Fable 5.2; not yet reviewed by a human.*
 
 **Bottom line.** 661 clips are drawn and were uploaded to the Stanford Drive folder on
-2026-12-11 (30 FLAC zips, 115 MB, checksums matched before upload). Not coded yet.
+2026-12-11 (30 FLAC zips, 115 MB, checksums matched before upload). Coding finished on
+2026-12-17; results are in "Batch 5 scored" below.
 
 **Why.** The vocab-correct project's estimate of total vocabulary turns on words with only one
 or two judge-accepted tokens. It asked (Mike approved, 2026-12-11) whether the target child
@@ -2009,3 +2010,74 @@ rule it is 3 of 299 (1.0%; 0.5% weighted). By age band (adult-labelled, ticked):
 In batch 1, none of the 20 woman-labelled control clips was coded as the target child. The
 judge accepted 1 to 2% of 300 adult-labelled control words in the pilot. No listening batch
 has sampled adult-labelled words under 18 months.
+
+## Batch 5 scored: rarely accepted words (`52_handcheck_score.py`, 2026-12-17)
+
+*Drafted with Claude Fable 5.2; not yet reviewed by a human.*
+
+**Bottom line.** Of 661 judge-accepted tokens of words a child was credited with only once or
+twice, the target child said the word in 494 (75%; 95% interval 71% to 78%). Who is speaking
+is almost never the problem: the target child is the speaker in 638 clips (97%). The word is
+the problem: in 124 clips (19%) the child said a different word or was babbling. Two coders
+agreed on 80% of clips (kappa 0.47), so a single clip's verdict is noisy; the totals are
+steadier.
+
+**Verdicts** (main sheet; one coder per clip):
+
+| verdict | clips | |
+|---|---|---|
+| a. target child said the word | 494 | exact 402, in a child's pronunciation 92 |
+| b. target child, something else | 124 | not a word 70, another word 54 |
+| c. another speaker | 16 | adult 14, another child 2 |
+| d. unclear | 27 | word match unclear 20, media 7 |
+
+When the target child said a word at all, it was the transcript's word in 494 of 548 clips
+(90%).
+
+| share of clips with verdict a | | |
+|---|---|---|
+| word group | not on the CDI form 75% (282 of 378) | on the form, parent ticked 82% (133 of 163); parent did not tick 66% (79 of 120) |
+| child's score group | high 83% (257 of 311) | low 68% (237 of 350) |
+| lemma has one or two tokens | one 71% (251 of 353) | two 79% (243 of 308) |
+| age in months | 12-17: 54% (33 of 61); 18-23: 73% (181 of 247) | 24-29: 77% (226 of 292); 30+: 89% (54 of 61) |
+| judge score | 50-79: 43% (13 of 30); 80-89: 66% (82 of 125) | 90+: 79% (399 of 506) |
+| recording | in 2026.1: 76% (296 of 391) | new in 2026.2: 73% (198 of 270) |
+
+By child the share runs from 57% to 93% (six children, 92 to 118 clips each): 74%, 80% and
+93% in the high group, 57%, 68% and 78% in the low group.
+
+**Lemmas.** The 661 tokens are 507 child x lemma units. At least one token is confirmed in 393
+(78%; 95% interval 74% to 81%): 77% of words not on the form (230 of 300), 82% of ticked words
+(97 of 118), 74% of unticked words (66 of 89). With one token, 251 of 353 units are confirmed
+(71%); with two tokens, 142 of 154 have at least one confirmed (92%) and 101 have both (66%).
+
+**Repeating an adult.** In 115 of the 494 confirmed clips (23%) an adult says the same word in
+the few seconds before the child: 27% for words not on the form, 20% for ticked words, 18% for
+unticked words.
+
+**Two coders.** Alyssa coded 575 clips of the main sheet and Emma 86; Emma coded all 100 clips
+of the second sheet. So 89 clips have two different coders, and 11 were coded twice by Emma.
+
+| | different coders (n 89) | same coder twice (n 11) |
+|---|---|---|
+| verdict a or not: agreement | 80%, kappa 0.47 [0.26, 0.67] | 91%, kappa 0.81 |
+| four verdicts: agreement | 76%, kappa 0.43 [0.23, 0.62] | 91%, kappa 0.83 |
+| target child speaking: agreement | 97% | 100% |
+| verdict a: main sheet, second sheet, both, either | 64, 68, 57, 75 | 7, 6, 6, 7 |
+
+Of the 18 clips where two coders disagree on a, 14 are word against babble or another word.
+The share with verdict a is 72% from one coder and 76% from the other, 64% if both must say
+so and 84% if either does. Kappa is lower than on batches 1 and 2 (0.84) partly because most
+clips here are a, which leaves little room above chance agreement. The coders also use
+"partial" differently: of 57 clips both call a, they agree on exact against partial in 40.
+
+**Cleaning.** Three cells were outside the allowed codes: a speaker typo that names an adult
+either way (counted as an adult), a word typed into `word_match` (counted as unclear), and "NO"
+for "NO_MATCH". Three clips coded babble or vocalisation with a matching word count as b,
+because speech type is coded before the coder reads the word.
+
+**Limits.** Six children in single-child homes; nothing here speaks to homes with siblings.
+The tokens are the rare ones by design, so these shares do not describe accepted child words in
+general. Coders see the transcript's word when they judge the match, which can pull them toward
+"match". Only 61 clips are under 18 months. The private file `listening/batch5/verdicts.csv`
+on ccn2 holds the verdict for each clip beside its sample row.
